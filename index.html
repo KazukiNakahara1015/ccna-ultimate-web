@@ -1,0 +1,1171 @@
+<title>CCNA Ultimate</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+<style>
+/* Layout: one narrow working column, tab bar on top, a console panel as the one distinct surface. */
+:root{
+  --bg:#f5f8fb; --surface:#ffffff; --sunk:#e9f0f6; --line:#dde6ee;
+  --ink:#1a2733; --muted:#5b7185; --accent:#0b84ce; --accent-ink:#ffffff; --accent-soft:#e1f2fc;
+  --good:#1e9e62; --good-soft:#e2f5ea; --bad:#c0452f; --bad-soft:#fbe9e5; --warn:#9a6206; --warn-soft:#faf0da;
+  --shadow:0 1px 2px rgba(21,52,78,.05),0 6px 18px rgba(21,52,78,.06);
+  --term-bg:#12202b; --term-ink:#d9e6ee; --term-dim:#8ba3b3;
+  --sans:"IBM Plex Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","Cascadia Mono","Consolas","Menlo",monospace;
+}
+/* Light is the default theme. A dark palette applies only when data-theme="dark" is set explicitly. */
+:root[data-theme="dark"]{
+  --bg:#10171d; --surface:#18222b; --sunk:#202c37; --line:#2e3c49;
+  --ink:#e3eaf0; --muted:#94a5b4; --accent:#62bbe2; --accent-ink:#0b1820; --accent-soft:#17384a;
+  --good:#63c897; --good-soft:#173a2a; --bad:#f08b80; --bad-soft:#45211d; --warn:#e3b25c; --warn-soft:#3d3014;
+  --term-bg:#0a1117; --term-ink:#d9e6ee; --term-dim:#7f97a7; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.75}
+.app{max-width:820px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+.brand{font-weight:700;font-size:19px;letter-spacing:.02em}
+.brand span{font-family:var(--mono);font-weight:500;font-size:13px;color:var(--muted);margin-left:8px}
+.sync{font-size:12px;color:var(--muted)}
+nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);padding-bottom:8px}
+nav a{padding:5px 11px;border-radius:9px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px}
+nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+nav a .n{font-family:var(--mono);font-size:11px;margin-left:4px;padding:0 5px;border-radius:8px;background:var(--bad);color:#fff}
+main{display:flex;flex-direction:column;gap:16px;min-width:0}
+h1{font-size:21px;line-height:1.4;margin:0;text-wrap:balance}
+h2{font-size:16px;margin:0;line-height:1.5;text-wrap:balance}
+p{margin:0}
+.muted{color:var(--muted)} .small{font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0;box-shadow:var(--shadow)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:var(--mono);font-size:26px;font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+button,.btn{font:inherit;font-weight:500;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.5}
+button:hover,.btn:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:disabled{opacity:.5;cursor:default}
+button.chip{padding:3px 10px;font-size:13px;border-radius:14px}
+button.chip.on{background:var(--accent-soft);border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tag{font-family:var(--mono);font-size:12px;background:var(--sunk);border-radius:4px;padding:1px 6px;color:var(--muted);white-space:nowrap}
+.pill{font-size:12px;border-radius:10px;padding:1px 9px;font-weight:500;white-space:nowrap}
+.pill.good{background:var(--good-soft);color:var(--good)} .pill.bad{background:var(--bad-soft);color:var(--bad)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+ul.list li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+ul.list li>div{min-width:0;flex:1 1 220px}
+ol.menu{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;counter-reset:m}
+ol.menu li{counter-increment:m;display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 8px;padding:12px 0;border-top:1px solid var(--line)}
+ol.menu li:first-child{border-top:0}
+ol.menu li::before{content:counter(m);font-family:var(--mono);color:var(--muted);font-size:15px;padding-top:1px}
+ol.menu li.done::before{content:"✓";color:var(--good)}
+ol.menu li.done .mt{color:var(--muted)}
+ol.menu .mt{font-weight:500;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+ol.menu .why{color:var(--muted);font-size:13px}
+.bar{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#3aa7e8);border-radius:4px}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.ring{width:92px;height:92px;flex:none}
+.ring .trk{fill:none;stroke:var(--sunk);stroke-width:9}
+.ring .val{fill:none;stroke:var(--accent);stroke-width:9;stroke-linecap:round;transform:rotate(-90deg);transform-origin:center}
+.ring text{fill:var(--ink);font-family:var(--sans);font-size:16px;font-weight:700}
+.hero .big{font-size:19px;font-weight:700;line-height:1.5}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer;background:var(--surface)}
+.choice input{margin-top:6px;accent-color:var(--accent)}
+.choice b{font-family:var(--mono);font-weight:500;color:var(--muted)}
+.choice span{min-width:0;overflow-wrap:anywhere}
+.choice small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.choice.right{border-color:var(--good);background:var(--good-soft)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{border-radius:6px;padding:10px 14px}
+.fb.good{background:var(--good-soft)} .fb.bad{background:var(--bad-soft)} .fb.note{background:var(--warn-soft)}
+.fb strong.good{color:var(--good)} .fb strong.bad{color:var(--bad)}
+code,.mono{font-family:var(--mono);font-size:.92em}
+code{background:var(--sunk);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.qtext{font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.qfig{display:block;max-width:100%;height:auto;margin:10px 0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fields label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--muted)}
+input[type=text],textarea{font-family:var(--mono);font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);width:100%}
+textarea{font-family:var(--sans);resize:vertical;min-height:64px}
+textarea.code{font-family:var(--mono);font-size:12px;min-height:120px}
+input.ok{border-color:var(--good)} input.ng{border-color:var(--bad)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{border:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top}
+th{background:var(--sunk);font-weight:500;white-space:nowrap}
+td.w{min-width:11em}
+td.num,th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.doc{max-width:68ch}
+.doc h1{font-size:21px;margin:0 0 12px} .doc h2{font-size:17px;margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.doc h3{font-size:15px;margin:18px 0 6px} .doc p,.doc ul,.doc ol{margin:8px 0} .doc ul,.doc ol{padding-left:22px}
+.doc pre,.term{background:var(--term-bg);color:var(--term-ink);font-family:var(--mono);font-size:13px;line-height:1.6;border-radius:6px;padding:12px 14px;overflow-x:auto}
+.doc pre code{background:none;padding:0;color:inherit}
+.term{height:320px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.term .in{color:#fff} .term .sys{color:var(--term-dim)}
+.cmdline{display:flex;gap:8px;align-items:center}
+.cmdline label{font-family:var(--mono);font-size:14px;white-space:nowrap}
+.cmdline input{flex:1;min-width:0}
+.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.tasks li{display:flex;gap:8px} .tasks li.done{color:var(--good)} .tasks li i{font-style:normal;font-family:var(--mono);width:1.2em}
+.msg{border-radius:8px;padding:10px 14px;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.msg.me{background:var(--accent-soft);align-self:flex-end;white-space:pre-wrap}
+.msg.ai{background:var(--surface);border:1px solid var(--line)}
+.msg.ai p{margin:6px 0} .msg.ai pre{background:var(--term-bg);color:var(--term-ink);padding:10px 12px;border-radius:6px;overflow-x:auto} .msg.ai pre code{background:none;color:inherit;padding:0}
+.chat{display:flex;flex-direction:column;gap:10px}
+@media (prefers-reduced-motion:no-preference){ .bar i{transition:width .3s} }
+</style>
+
+<div class="app">
+  <header>
+    <div class="brand">CCNA Ultimate<span>200-301 v1.1</span></div>
+    <div class="sync" id="sync">保存先を確認中…</div>
+  </header>
+  <nav id="nav" aria-label="メニュー"></nav>
+  <main id="main"><p class="muted">読み込み中…</p></main>
+</div>
+
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const clone = o => JSON.parse(JSON.stringify(o));
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const pd = s => { const a = s.split('-').map(Number); return new Date(a[0], a[1]-1, a[2]); };
+const today = () => ymd(new Date());
+const addDays = (s, n) => { const d = pd(s); d.setDate(d.getDate()+n); return ymd(d); };
+const diffDays = (a, b) => Math.round((pd(b) - pd(a)) / 864e5);
+const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const pct = x => Math.round(x*100) + '%';
+const isObj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const LETTERS = 'ABCDEFGH';
+const WEIGHT = {1:20,2:20,3:25,4:10,5:15,6:10};
+const DOMAIN = {1:'Network Fundamentals',2:'Network Access',3:'IP Connectivity',4:'IP Services',5:'Security Fundamentals',6:'Automation and Programmability'};
+const CAUSES = ['知識不足','読み違い','計算ミス','コマンド忘れ'];
+const SAVE_MS = 800;
+const STEPS = [1, 3, 7, 14, 30];   // review intervals in days
+const BLUEPRINT = {1:13, 2:9, 3:5, 4:9, 5:10, 6:7};   // number of official topics per domain (v1.1)
+// subnet training stages: id, name, note. The last one is optional timed practice and is never required.
+const STAGES = [
+  ['mask', 'サブネットマスク', 'プレフィックス長からマスクを求める'],
+  ['net', 'ネットワークアドレス', ''],
+  ['bc', 'ブロードキャストアドレス', ''],
+  ['range', '使用可能ホスト範囲', '最初と最後のホストアドレス'],
+  ['cidr', 'CIDR変換', 'マスク、必要ホスト数、ホスト数とプレフィックス長の変換'],
+  ['vlsm', 'VLSM', '1つのブロックを必要ホスト数に合わせて分割'],
+  ['all', '制限時間付き総合問題', '4項目を60秒以内に答える任意の練習。合格判定には使いません']
+];
+const stageOf = id => STAGES.find(x => x[0] === id);
+function hash(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0'); }
+
+/* ---------- storage layout ----------
+   study/state                       one document: reading progress, mistakes, daily menu, session log
+   study/state/attempts/<day>_<dev>  one document per day per device: the answer log (append-only)
+   Each device writes only its own attempt documents, so two devices never overwrite each other's answers.
+   An attempt: {id, qid, kind, topic, sub, domain, ok, ts, date, first, mode, diff, user}
+   Answer time is not recorded. Attempts saved before this was dropped still carry a "sec" field; it is kept but never read.
+   kind is open-ended ("bank", "subnet", "lab"; later "sim") so new exercise types reuse the same log. */
+const LS = 'ccna-ultimate-state', LS_ATT = 'ccna-ultimate-attempts', LS_DIRTY = 'ccna-ultimate-dirty', LS_DEV = 'ccna-ultimate-device';
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+let DEV = lsGet(LS_DEV);
+if (!DEV || !/^d[a-z0-9]{4,12}$/.test(DEV)) { DEV = 'd' + Math.random().toString(36).slice(2, 10).padEnd(8, '0'); lsSet(LS_DEV, DEV); }
+
+const blank = () => ({schema:2, v:1, done:{}, doneMt:{}, legacy:{}, stats:{}, mistakes:[], log:[], booked:false, nextId:1, menu:null, updated:0});
+function migrate(raw) {
+  const s = Object.assign(blank(), isObj(raw) ? clone(raw) : {});
+  if (!isObj(s.done)) s.done = {};
+  if (!isObj(s.doneMt)) s.doneMt = {};
+  if (!isObj(s.stats)) s.stats = {};
+  if (!isObj(s.legacy)) s.legacy = {};
+  if (!Array.isArray(s.mistakes)) s.mistakes = [];
+  if (!Array.isArray(s.log)) s.log = [];
+  if (!isObj(raw) || !(raw.schema >= 2)) { if (!Object.keys(s.legacy).length) s.legacy = clone(s.stats); s.schema = 2; }  // v1 kept only totals: keep them as a baseline
+  if (!isObj(s.menu) || !Array.isArray(s.menu.items)) s.menu = null;
+  return s;
+}
+let S = blank();
+{ const raw = lsGet(LS); if (raw) { try { S = migrate(JSON.parse(raw)); } catch (e) {} } }
+let A = {};               // attempt documents: docId -> array
+{ const raw = lsGet(LS_ATT); if (raw) { try { const j = JSON.parse(raw); if (isObj(j)) for (const k in j) if (Array.isArray(j[k])) A[k] = j[k]; } catch (e) {} } }
+let dirty = new Set();    // own attempt documents not yet confirmed by the store
+{ const raw = lsGet(LS_DIRTY); if (raw) { try { JSON.parse(raw).forEach(x => dirty.add(x)); } catch (e) {} } }
+let attCache = null, statCache = null, seq = 0;
+const isOwnDoc = id => id.endsWith('_' + DEV) || id.startsWith('imp_' + DEV + '_');
+function allAtt() {
+  if (attCache) return attCache;
+  const seen = new Set(), out = [];
+  for (const k in A) for (const a of A[k]) if (a && a.id && !seen.has(a.id)) { seen.add(a.id); out.push(a); }
+  out.sort((x, y) => x.ts < y.ts ? -1 : x.ts > y.ts ? 1 : 0);
+  attCache = out; return out;
+}
+const attChanged = () => { attCache = null; statCache = null; };
+const storeLocal = () => lsSet(LS, JSON.stringify(S));
+const storeAtt = () => { lsSet(LS_ATT, JSON.stringify(A)); lsSet(LS_DIRTY, JSON.stringify([...dirty])); };
+function mergeDoc(id, arr) {   // union by attempt id; returns true when the local copy gained entries
+  if (!Array.isArray(arr)) return false;
+  const cur = A[id] || (A[id] = []), have = new Set(cur.map(a => a.id)); let added = false;
+  for (const a of arr) if (a && a.id && !have.has(a.id)) { cur.push(a); have.add(a.id); added = true; }
+  if (added) attChanged();
+  return added;
+}
+
+/* ---------- merge of the state document (two devices) ---------- */
+function stable(x) {   // JSON with sorted keys, so two devices produce the same text for the same content
+  if (Array.isArray(x)) return "[" + x.map(stable).join(",") + "]";
+  if (isObj(x)) return "{" + Object.keys(x).sort().map(k => JSON.stringify(k) + ":" + stable(x[k])).join(",") + "}";
+  return JSON.stringify(x === undefined ? null : x);
+}
+const core = s => stable({done:s.done, doneMt:s.doneMt, legacy:s.legacy, booked:!!s.booked, menu:s.menu,
+  mistakes:s.mistakes.slice().sort((a, b) => String(a.id) < String(b.id) ? -1 : 1), log:s.log.map(stable).sort()});
+const newer = (r, l) => (r.mt || 0) > (l.mt || 0) || ((r.mt || 0) === (l.mt || 0) && stable(r) > stable(l));
+function mergeState(L, remoteRaw) {
+  const R = migrate(remoteRaw);
+  for (const k of new Set([...Object.keys(R.done), ...Object.keys(R.doneMt)])) {
+    const lm = L.doneMt[k] || 0, rm = R.doneMt[k] || 0;
+    if (rm > lm) { if (R.done[k]) L.done[k] = true; else delete L.done[k]; L.doneMt[k] = rm; }
+    else if (rm === lm && R.done[k] && !L.done[k]) L.done[k] = true;
+  }
+  const byId = new Map(L.mistakes.map(m => [String(m.id), m]));
+  for (const r of R.mistakes) {
+    if (!r || r.id === undefined) continue;
+    const l = byId.get(String(r.id));
+    if (!l) { const c = clone(r); L.mistakes.push(c); byId.set(String(r.id), c); }
+    else if (newer(r, l)) { for (const k in l) delete l[k]; Object.assign(l, clone(r)); }
+  }
+  const open = new Map();   // one open record per question: keep the most recently changed
+  L.mistakes = L.mistakes.filter(m => {
+    if (m.graduated || !m.qid) return true;
+    const o = open.get(m.qid);
+    if (!o) { open.set(m.qid, m); return true; }
+    if (newer(m, o)) { for (const k in o) delete o[k]; Object.assign(o, m); }
+    return false;
+  });
+  const lk = x => (x.ts || x.date) + '|' + x.mode + '|' + x.score + '/' + x.total, keys = new Set(L.log.map(lk));
+  for (const x of R.log) if (x && !keys.has(lk(x))) { L.log.push(clone(x)); keys.add(lk(x)); }
+  L.log.sort((a, b) => (a.ts || a.date) < (b.ts || b.date) ? -1 : 1);
+  if (L.log.length > 200) L.log = L.log.slice(-200);
+  for (const t in R.legacy) if (!L.legacy[t] || (R.legacy[t].asked || 0) > (L.legacy[t].asked || 0) || ((R.legacy[t].asked || 0) === (L.legacy[t].asked || 0) && stable(R.legacy[t]) > stable(L.legacy[t]))) L.legacy[t] = clone(R.legacy[t]);
+  L.booked = L.booked || !!R.booked;
+  L.nextId = Math.max(L.nextId || 1, R.nextId || 1);
+  if (R.menu && (!L.menu || R.menu.date > L.menu.date || (R.menu.date === L.menu.date && ((R.menu.rev || 0) > (L.menu.rev || 0) || ((R.menu.rev || 0) === (L.menu.rev || 0) && (R.menu.gen < L.menu.gen || (R.menu.gen === L.menu.gen && stable(R.menu) > stable(L.menu)))))))) L.menu = clone(R.menu);
+  L.updated = Math.max(L.updated || 0, R.updated || 0);
+  statCache = null;
+}
+
+/* ---------- sync ---------- */
+let stateRef = null, attCol = null, writing = Promise.resolve(), saveTimer = 0, attTimer = 0;
+let sync = {mode:'wait', at:0, ready:false}, reconciles = [];
+let devCol = null, devices = [], devWritten = false, syncTestNote = '';
+function deviceBody(nonce) {
+  const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+  return {device:DEV, kind:/Mobi|Android|iPhone|iPad/.test(ua) ? 'スマホ・タブレット' : 'PC', last:new Date().toISOString(), attempts:Object.keys(A).filter(isOwnDoc).reduce((x, k) => x + A[k].length, 0), nonce:nonce || ''};
+}
+function setSync(mode) {
+  sync.mode = mode; if (mode === 'cloud') sync.at = Date.now();
+  const el = $('#sync'); if (!el) return;
+  const hm = sync.at ? new Date(sync.at).toTimeString().slice(0, 5) : '';
+  el.textContent = mode === 'cloud' ? 'アカウントに同期済み ' + hm : mode === 'error' ? '同期できません。この端末に保存中' : mode === 'local' ? 'この端末のブラウザにだけ保存中' : '保存先を確認中…';
+}
+function pushState() {
+  if (!stateRef) return;
+  const body = clone(S);
+  writing = writing.then(() => stateRef.set(body)).then(() => setSync('cloud'), () => setSync('error'));
+}
+function pushAtt() {
+  if (!attCol) return;
+  for (const id of [...dirty]) {
+    if (!A[id]) { dirty.delete(id); continue; }
+    const body = {device:DEV, a:clone(A[id])}, n = body.a.length;
+    writing = writing.then(() => attCol.doc(id).set(body)).then(() => { if (A[id] && A[id].length === n) { dirty.delete(id); storeAtt(); } setSync('cloud'); if (!devWritten && devCol) { devWritten = true; devCol.doc(DEV).set(deviceBody()).catch(() => {}); } }, () => setSync('error'));
+  }
+}
+function save() {
+  S.updated = Date.now(); statCache = null;
+  const T = topicStats(); S.stats = {};
+  for (const t in T) S.stats[t] = {asked:T[t].asked, correct:T[t].correct, last:T[t].last};
+  storeLocal(); clearTimeout(saveTimer); saveTimer = setTimeout(pushState, SAVE_MS);
+}
+function addAttempt(a) {
+  const id = a.date + '_' + DEV;
+  (A[id] || (A[id] = [])).push(a); dirty.add(id); attChanged(); storeAtt();
+  clearTimeout(attTimer); attTimer = setTimeout(pushAtt, SAVE_MS);
+}
+function softRender() {   // a remote change must not wipe an answer being typed
+  const r = route();
+  if (!Q && !tutorBusy && !importDraft && (r === 'today' || r === 'weak' || r === 'review' || r === 'backup' || (r === 'materials' && !openMat))) render();
+  else renderNav();
+}
+function syncReady() { sync.ready = true; if (B) { ensureMenu(); softRender(); } }
+async function initSync() {
+  if (typeof window === 'undefined' || !window.claude || !window.claude.use) { setSync('local'); syncReady(); return; }
+  let db = null;
+  try { db = await window.claude.use('db'); } catch (e) {}
+  if (!db) { setSync('local'); syncReady(); return; }
+  stateRef = db.doc('study/state'); attCol = db.collection('study/state/attempts'); devCol = db.collection('study/state/devices');
+  const limit = p => Promise.race([p, new Promise((_, r) => setTimeout(() => r({code:'timeout'}), 10000))]);
+  try {
+    const snap = await limit(stateRef.get());
+    let needPush = S.updated > 0;
+    if (snap.exists) { const remote = snap.data(); mergeState(S, remote); storeLocal(); needPush = core(migrate(remote)) !== core(S); }
+    const docs = await limit(attCol.get());
+    docs.docs.forEach(d => { const body = d.data() || {}; mergeDoc(d.id, body.a); if (isOwnDoc(d.id) && A[d.id].length > (Array.isArray(body.a) ? body.a.length : 0)) dirty.add(d.id); });
+    const remoteIds = new Set(docs.docs.map(d => d.id));
+    for (const id in A) if (isOwnDoc(id) && !remoteIds.has(id)) dirty.add(id);
+    storeAtt(); setSync('cloud');
+    if (needPush) pushState();
+    pushAtt();
+  } catch (e) { setSync('error'); }
+  syncReady();
+  stateRef.onSnapshot(snap => {
+    if (!snap.exists || snap.metadata.hasPendingWrites) return;
+    const before = core(S), remote = snap.data(); mergeState(S, remote);
+    if (core(S) !== before) { storeLocal(); softRender(); }
+    // the other device saved without something this one has (both saved at once): send the merged copy, a few times a minute at most
+    if (core(S) !== core(migrate(remote))) { const now = Date.now(); reconciles = reconciles.filter(x => now - x < 60000); if (reconciles.length < 5) { reconciles.push(now); clearTimeout(saveTimer); saveTimer = setTimeout(pushState, SAVE_MS + Math.floor(Math.random()*400)); } }
+    if (!snap.metadata.fromCache) setSync('cloud');
+  }, () => setSync('error'));
+  devCol.onSnapshot(q => { devices = q.docs.map(d => d.data() || {}); if (route() === 'backup') softRender(); }, () => {});
+  attCol.onSnapshot(q => {
+    let ch = false; q.docs.forEach(d => { if (mergeDoc(d.id, (d.data() || {}).a)) ch = true; });
+    if (ch) { storeAtt(); softRender(); }
+  }, () => setSync('error'));
+}
+
+/* ---------- content ---------- */
+let B = null, PLAN_LEARNER = '';
+// 個人用の計画(plan.local.json、ローカル専用)を bank.json に重ねる。無い・壊れている場合は日付なしで動かす
+function applyPlan(p) {
+  const e = (p && typeof p === 'object' && p.exam) || {}, okd = s => typeof s === 'string' && DATE_RE.test(s);
+  B.plan = okd(e.start);
+  B.exam = {start: okd(e.start) ? e.start : today(), date: okd(e.date) ? e.date : '', book_by: okd(e.book_by) ? e.book_by : ''};
+  PLAN_LEARNER = p && typeof p.learner === 'string' ? p.learner.slice(0, 400) : '';
+  B.weeks.forEach(w => { w.from = addDays(B.exam.start, 7*(w.n - 1)); });
+  B.days.forEach((d, i) => { d.date = addDays(B.exam.start, (Number.isInteger(d.day) ? d.day : i + 1) - 1); });
+}
+const loadPlan = () => fetch('plan.local.json').then(r => r && r.ok ? r.json() : null).catch(() => null).then(applyPlan);
+const mdCache = {};
+const topicName = t => (B.topics && B.topics[t]) || '';
+const matById = id => B.materials.find(m => m.id === id);
+const dueList = () => S.mistakes.filter(m => !m.graduated && m.next_review <= today());
+const curWeek = () => Math.min(10, Math.max(1, Math.floor(diffDays(B.exam.start, today())/7) + 1));
+
+/* ---------- analysis: per-topic statistics from the answer log ---------- */
+function topicStats() {
+  if (statCache) return statCache;
+  const T = {}, now = today();
+  const get = t => T[t] || (T[t] = {asked:0, correct:0, fn:0, fok:0, rn:0, rok:0, w:0, wok:0, last:''});
+  for (const t in S.legacy) {
+    const l = S.legacy[t]; if (!l || !l.asked) continue;
+    const s = get(t), w = Math.pow(0.5, (l.last && DATE_RE.test(l.last) ? Math.max(0, diffDays(l.last, now)) : 14)/7);
+    s.asked += l.asked; s.correct += l.correct || 0; s.w += w*l.asked; s.wok += w*(l.correct || 0); if (l.last && l.last > s.last) s.last = l.last;
+  }
+  for (const a of allAtt()) {
+    if (!a.topic) continue;
+    const s = get(a.topic), w = Math.pow(0.5, Math.max(0, diffDays(a.date, now))/7);   // an answer from a week ago counts half
+    s.asked++; if (a.ok) s.correct++;
+    if (a.first) { s.fn++; if (a.ok) s.fok++; } else { s.rn++; if (a.ok) s.rok++; }
+    s.w += w; if (a.ok) s.wok += w;
+    if (a.date > s.last) s.last = a.date;
+  }
+  for (const t in T) { const s = T[t]; s.rate = s.correct/s.asked; s.mastery = s.w ? s.wok/s.w : 0; }
+  statCache = T; return T;
+}
+const seenQ = () => { const s = new Set(); for (const a of allAtt()) if (a.kind === 'bank') s.add(a.qid); return s; };
+const attToday = f => { const t = today(); return allAtt().filter(a => a.date === t && f(a)); };
+function subnetForm() {   // last three practice days: accuracy
+  const by = {}; for (const a of allAtt()) if (a.kind === 'subnet') (by[a.date] || (by[a.date] = [])).push(a);
+  const days = Object.keys(by).sort().slice(-3), all = days.reduce((x, d) => x.concat(by[d]), []);
+  const acc = all.length ? all.filter(a => a.ok).length/all.length : null;
+  const strong = days.length === 3 && days.every(d => by[d].length >= 3 && by[d].filter(a => a.ok).length/by[d].length >= 0.9);
+  return {n:all.length, acc, strong};
+}
+
+/* ---------- daily menu: decided from the log, the review queue and the plan ---------- */
+function rankQuestions(qs) {   // wrong last time first, then never seen, then longest ago
+  const last = {}; for (const a of allAtt()) if (a.kind === 'bank') last[a.qid] = a;
+  const tier = q => { const l = last[q.id]; return !l ? 1 : l.ok ? 2 : 0; };
+  return shuffle(qs).sort((x, y) => tier(x) - tier(y) || ((last[x.id] || {}).ts || '') .localeCompare((last[y.id] || {}).ts || ''));
+}
+function genMenu() {
+  const t = today() < B.exam.start ? B.exam.start : today(), wk = curWeek(), T = topicStats(), items = [];
+  const due = dueList().length;
+  if (due) items.push({type:'review', n:due, min:Math.min(30, Math.max(5, Math.ceil(due*1.5))), why:'期限が来た間違い問題が' + due + '問あります。忘れる前に解き直します。'});
+  const hasQ = x => B.questions.some(q => q.topic === x);
+  const weak = Object.keys(T).filter(x => T[x].asked >= 3 && T[x].mastery < 0.8 && hasQ(x)).map(x => ({t:x, m:T[x].mastery, n:T[x].asked, pri:(1 - T[x].mastery)*(WEIGHT[x[0]] || 0)})).sort((a, b) => b.pri - a.pri).slice(0, 2);
+  const planDate = m => { const d = B.days.find(x => x.materials.includes(m.id)); return d ? d.date : (B.weeks[m.week-1] || {}).from || t; };
+  const unread = B.materials.filter(m => !S.done[m.id] && m.week <= wk);
+  const mat = unread.find(m => planDate(m) <= t) || null;
+  if (mat) {
+    const late = diffDays(planDate(mat), t);
+    items.push({type:'material', id:mat.id, min:weak.length && due > 10 ? 40 : 60, why:(late > 0 ? '自分のペースで大丈夫。今日はこの1本に集中します。' : '今日の計画どおりの教材です。') + '読み終えたら確認問題で定着を確かめます。'});
+  } else if (!unread.length && !B.materials.some(m => m.week === wk)) {
+    items.push({type:'note', min:0, why:'第' + wk + '週の教材がまだ公開されていません。Claude Codeで「第' + wk + '週の教材を作ってWebに反映して」と依頼してください。今日はその分を復習に回します。'});
+  }
+  if (weak.length) {
+    const n = Math.min(10, B.questions.filter(q => weak.some(w => w.t === q.topic)).length);
+    items.push({type:'drill', topics:weak.map(w => w.t), n, min:Math.min(36, Math.max(10, n*2)), why:weak.map(w => w.t + ' ' + topicName(w.t) + ' の習熟度が' + pct(w.m) + '(' + w.n + '問)').join('、') + '。配点と正答率から優先度が最も高いトピックです。'});
+  } else {
+    const seen = seenQ(), studied = new Set(); B.materials.forEach(m => { if (S.done[m.id]) m.topics.forEach(x => studied.add(x)); });
+    const fresh = B.questions.filter(q => studied.has(q.topic) && !seen.has(q.id)).length;
+    if (fresh) { const n = Math.min(10, fresh); items.push({type:'new', n, min:Math.max(5, Math.ceil(n*1.5)), why:'読了した教材に、まだ解いていない問題が' + fresh + '問あります。初見で解けるかを確かめます。'}); }
+  }
+  const sf = subnetForm();
+  if (S.done.ipv4 || sf.n) {
+    const n = sf.strong ? 3 : 5;
+    const rec = stageRec(), sn = rec && rec[0] === 'vlsm' ? 2 : n;
+    items.push({type:'subnet', stage:rec ? rec[0] : '', n:sn, min:rec && rec[0] === 'vlsm' ? 8 : sn*2, why:(rec ? '段階「' + rec[1] + '」に取り組みます。' : '必須の段階はすべて合格済みです。総合問題で維持します。') + (sf.n ? '直近' + sf.n + '問の正答率は' + pct(sf.acc) + '。目標は90%以上' + (sf.strong ? '。3日続けて達成したので3問に減らします。' : 'です。') : 'サブネット計算は毎日解いて正確さを固めます。')});
+  }
+  const lab = (B.labs || []).find(l => !S.done[l.id]);
+  if (lab && (S.done.osi || allAtt().length || wk > 1 || diffDays(B.exam.start, t) >= 0)) items.push({type:'lab', id:lab.id, min:15, why:'設定コマンドは手で打って覚えます。「' + lab.title + '」がまだ完了していません。'});
+  return {date:today(), gen:Date.now(), rev:0, items};
+}
+function ensureMenu(force) {
+  if (!B || !sync.ready) return;
+  if (force || !S.menu || S.menu.date !== today()) { const rev = force && S.menu && S.menu.date === today() ? (S.menu.rev || 0) + 1 : 0; S.menu = genMenu(); S.menu.rev = rev; save(); }
+}
+function itemDone(it) {
+  if (it.type === 'review') return dueList().length === 0;
+  if (it.type === 'material' || it.type === 'lab') return !!S.done[it.id];
+  if (it.type === 'drill' || it.type === 'new') return attToday(a => a.mode === it.type).length >= it.n;
+  if (it.type === 'subnet') return attToday(a => a.kind === 'subnet').length >= it.n;
+  return false;
+}
+
+/* ---------- subnet maths ---------- */
+const n2ip = n => [Math.floor(n/16777216)%256, Math.floor(n/65536)%256, Math.floor(n/256)%256, n%256].join('.');
+function ip2n(s) { const p = String(s).trim().split('.'); if (p.length !== 4) return null; let n = 0; for (const x of p) { if (!/^\d{1,3}$/.test(x) || +x > 255) return null; n = n*256 + (+x); } return n; }
+function subnetOf(n, prefix) { const size = Math.pow(2, 32-prefix); const net = Math.floor(n/size)*size; return {net, bc: net+size-1, size}; }
+function genSubnet() {
+  const prefixes = [18,19,20,21,22,23,25,25,26,26,27,27,28,28,29,29,30];
+  const prefix = prefixes[Math.floor(Math.random()*prefixes.length)];
+  const firsts = [10,172,192,10,172,192, 1+Math.floor(Math.random()*126), 128+Math.floor(Math.random()*96)];
+  const o1 = firsts[Math.floor(Math.random()*firsts.length)];
+  const o2 = o1 === 172 ? 16+Math.floor(Math.random()*16) : o1 === 192 ? 168 : Math.floor(Math.random()*256);
+  let n, s;
+  do { n = ((o1*256 + o2)*256 + Math.floor(Math.random()*256))*256 + Math.floor(Math.random()*256); s = subnetOf(n, prefix); } while (n === s.net || n === s.bc);
+  const maskN = 4294967296 - s.size, mask = n2ip(maskN);
+  const oi = prefix <= 24 ? 2 : 3, mo = +mask.split('.')[oi];
+  return {ip:n2ip(n), prefix, mask, net:n2ip(s.net), bc:n2ip(s.bc), first:n2ip(s.net+1), last:n2ip(s.bc-1), hosts:s.size-2,
+    work:'マスクは ' + mask + '。第' + (oi+1) + 'オクテットのブロックサイズは 256 − ' + mo + ' = ' + (256-mo) + '。'};
+}
+
+const normField = (v, type) => { let x = String(v === undefined || v === null ? '' : v).replace(/\s+/g, ''); if (type === 'prefix') x = x.replace(/^\//, ''); if (type === 'int') x = x.replace(/[,，]/g, ''); return x; };
+const rnd = (a, b) => a + Math.floor(Math.random()*(b - a + 1));
+const maskOf = pre => n2ip(4294967296 - Math.pow(2, 32 - pre));
+function subnetItem(stage) {   // a freshly generated calculation question; f = [field id, label, answer, type]
+  const p = genSubnet(), mono = x => '<span class="mono">' + x + '</span>', host = mono(p.ip + '/' + p.prefix);
+  const it = {kind:'subnet', topic:'1.6', sub:'1.6', diff:2, stage:stage || '', qid:stage ? 'subnet:' + stage : 'subnet', p};
+  const range = 'ネットワーク ' + p.net + '、ブロードキャスト ' + p.bc + '、ホスト ' + p.first + ' 〜 ' + p.last + '(' + p.hosts + '台)。';
+  if (!stage || stage === 'all') {
+    it.text = p.ip + '/' + p.prefix; it.prompt = 'ホスト ' + host + ' が属するサブネットについて答えよ。';
+    it.f = [['net', 'ネットワークアドレス', p.net, 'ip'], ['bc', 'ブロードキャストアドレス', p.bc, 'ip'], ['first', '最初のホストアドレス', p.first, 'ip'], ['last', '最後のホストアドレス', p.last, 'ip']];
+    it.work = p.work + range; if (stage === 'all') it.limit = 60;
+  } else if (stage === 'net') {
+    it.text = p.ip + '/' + p.prefix + ' のネットワークアドレス'; it.prompt = 'ホスト ' + host + ' が属するサブネットのネットワークアドレスを答えよ。';
+    it.f = [['net', 'ネットワークアドレス', p.net, 'ip']]; it.work = p.work + range;
+  } else if (stage === 'bc') {
+    it.text = p.ip + '/' + p.prefix + ' のブロードキャストアドレス'; it.prompt = 'ホスト ' + host + ' が属するサブネットのブロードキャストアドレスを答えよ。';
+    it.f = [['bc', 'ブロードキャストアドレス', p.bc, 'ip']]; it.work = p.work + range;
+  } else if (stage === 'range') {
+    it.text = p.ip + '/' + p.prefix + ' のホスト範囲'; it.prompt = 'ホスト ' + host + ' が属するサブネットで、ホストに割り当てられる最初と最後のアドレスを答えよ。';
+    it.f = [['first', '最初のホストアドレス', p.first, 'ip'], ['last', '最後のホストアドレス', p.last, 'ip']]; it.work = p.work + range;
+  } else if (stage === 'mask') {
+    const pre = rnd(8, 30), full = Math.floor(pre/8), rest = pre % 8;
+    it.text = '/' + pre + ' のサブネットマスク'; it.prompt = 'プレフィックス長 ' + mono('/' + pre) + ' を、ドット付き10進数のサブネットマスクで答えよ。';
+    it.f = [['mask', 'サブネットマスク', maskOf(pre), 'ip']];
+    it.work = '1のビットが' + pre + '個。255のオクテットが' + full + '個' + (rest ? '、次のオクテットは上位' + rest + 'ビットが1で ' + (256 - Math.pow(2, 8 - rest)) : '') + '。';
+  } else if (stage === 'cidr') {
+    const k = rnd(0, 2);
+    if (k === 0) {
+      const pre = rnd(8, 30);
+      it.text = maskOf(pre) + ' のプレフィックス長'; it.prompt = 'サブネットマスク ' + mono(maskOf(pre)) + ' をプレフィックス長で答えよ。';
+      it.f = [['prefix', 'プレフィックス長(例: /24)', String(pre), 'prefix']]; it.work = '1のビットを数えると' + pre + '個。';
+    } else if (k === 1) {
+      const h = rnd(3, 12), max = Math.pow(2, h) - 2, prev = Math.pow(2, h - 1) - 2, need = rnd(prev + 1, max);
+      it.text = 'ホスト' + need + '台を収容できる最小のサブネット'; it.prompt = '1つのサブネットにホスト ' + mono(need) + ' 台を収容したい。アドレスの無駄が最も少ないプレフィックス長を答えよ。';
+      it.f = [['prefix', 'プレフィックス長(例: /24)', String(32 - h), 'prefix']];
+      it.work = '2^' + h + ' − 2 = ' + max + ' 台で足りる。2^' + (h - 1) + ' − 2 = ' + prev + ' 台では足りない。ホスト部は' + h + 'ビットなので /' + (32 - h) + '。';
+    } else {
+      const pre = rnd(16, 30), hosts = Math.pow(2, 32 - pre) - 2;
+      it.text = '/' + pre + ' で使えるホスト数'; it.prompt = 'プレフィックス長 ' + mono('/' + pre) + ' のサブネットで、ホストに割り当てられるアドレスの数を答えよ。';
+      it.f = [['hosts', '使用可能なホスト数', String(hosts), 'int']]; it.work = 'ホスト部は' + (32 - pre) + 'ビット。2^' + (32 - pre) + ' − 2 = ' + hosts + '。';
+    }
+  } else if (stage === 'vlsm') {
+    const bs = [[192, 168, rnd(0, 255)], [10, rnd(0, 255), rnd(0, 255)], [172, rnd(16, 31), rnd(0, 255)]][rnd(0, 2)], base = ((bs[0]*256 + bs[1])*256 + bs[2])*256;
+    const lans = shuffle([25, 26, 27, 28, 29, 30]).slice(0, 3).sort((x, y) => x - y).map(q => { const h = 32 - q; return {q, cap:Math.pow(2, h) - 2, need:h === 2 ? 2 : rnd(Math.pow(2, h - 1) - 1, Math.pow(2, h) - 2)}; });
+    let cur = base; lans.forEach(l => { l.net = cur; cur += Math.pow(2, 32 - l.q); });
+    const order = shuffle(lans), AB = 'ABC';
+    it.diff = 3; it.text = n2ip(base) + '/24 のVLSM(' + order.map(l => l.need + '台').join('、') + ')';
+    it.prompt = mono(n2ip(base) + '/24') + ' を次の3つのLANに、アドレスの無駄が最も少なくなるように分割する。必要ホスト数の多いLANから順に、アドレスの小さいほうから割り当てる。各LANのサブネットを「ネットワークアドレス/プレフィックス長」で答えよ。<br>' + order.map((l, i) => 'LAN ' + AB[i] + ': ' + l.need + '台').join('、');
+    it.f = order.map((l, i) => ['lan' + AB[i], 'LAN ' + AB[i] + '(' + l.need + '台)', n2ip(l.net) + '/' + l.q, 'cidr']);
+    it.work = lans.map(l => l.need + '台 → /' + l.q + '(' + l.cap + '台まで)→ ' + n2ip(l.net) + '/' + l.q).join('。') + '。';
+  }
+  return it;
+}
+function stageStats() {   // per stage: the accuracy of the last 10 answers decides whether the stage is passed
+  const by = {}; for (const a of allAtt()) if (a.kind === 'subnet') { const k = String(a.qid || '').split(':')[1] || 'legacy'; (by[k] || (by[k] = [])).push(a); }
+  const out = {};
+  STAGES.forEach(x => { const all = by[x[0]] || [], l = all.slice(-10), ac = l.length ? l.filter(a => a.ok).length/l.length : null; out[x[0]] = {total:all.length, n:l.length, acc:ac, pass:l.length >= 10 && ac >= 0.9}; });
+  return out;
+}
+const stageRec = () => { const st = stageStats(); return STAGES.find(x => x[0] !== 'all' && !st[x[0]].pass) || null; };   // null: every required stage is passed
+
+/* ---------- review schedule ----------
+   A mistake is reviewed 1, 3, 7, 14 and 30 days later. A correct answer moves one interval forward.
+   From the second correct answer in a row, one interval is skipped, but never on a hard question and never past
+   the 30-day review. A wrong answer starts over. A record leaves the queue only after a correct answer at the
+   30-day review, so one lucky answer cannot remove it. */
+function reviewUpdate(m, ok, diff) {
+  const s = typeof m.step === 'number' ? m.step : (m.streak >= 1 ? 1 : 0);
+  if (!ok) { m.streak = 0; m.step = 0; m.next_review = addDays(today(), 1); return; }
+  m.streak = (m.streak || 0) + 1;
+  if (s >= 4) { m.step = 4; m.graduated = true; return; }
+  m.step = Math.min(4, s + (m.streak >= 2 && !(diff >= 3) ? 2 : 1));
+  m.next_review = addDays(today(), STEPS[m.step]);
+}
+
+/* ---------- recording ---------- */
+function record(item, ok, userAns, correctAns, mode) {
+  const first = item.kind === 'bank' ? (!item.mid && !seenQ().has(item.qid)) : !item.mid;
+  const now = Date.now();
+  addAttempt({id:DEV + '-' + now.toString(36) + '-' + (seq++), qid:item.qid || item.kind, kind:item.kind, topic:item.topic, sub:item.sub || item.topic, domain:+item.topic[0],
+    ok:!!ok, ts:new Date(now).toISOString(), date:today(), first, mode:mode || 'quiz', diff:item.diff || null, user:String(userAns || ''), q:item.kind === 'subnet' ? item.text : null, stage:item.stage || null, timeout:!!item.timeout});
+  item.lastMid = null;
+  if (item.mid !== undefined && item.mid !== null) {
+    const m = S.mistakes.find(x => String(x.id) === String(item.mid));
+    if (m) {
+      reviewUpdate(m, ok, item.diff || 2);
+      if (!ok) { m.user_answer = userAns; item.lastMid = m.id; }
+      m.mt = now;
+    }
+  } else if (!ok && item.kind !== 'lab') {
+    let m = item.kind === 'bank' ? S.mistakes.find(x => x.qid === item.qid && !x.graduated) : S.mistakes.find(x => x.kind === 'subnet' && (x.stage || '') === (item.stage || '') && !x.graduated);
+    if (m) { m.streak = 0; m.step = 0; m.next_review = addDays(today(), 1); m.user_answer = userAns; m.date = today(); if (item.kind === 'subnet') { m.question = item.text; m.correct_answer = correctAns; } }
+    else { m = {id:'m_' + DEV + '_' + now.toString(36) + '_' + (seq++), date:today(), topic:item.topic, kind:item.kind, qid:item.kind === 'bank' ? item.qid : null, question:item.text, user_answer:userAns, correct_answer:correctAns, cause:'', note:'', next_review:addDays(today(), 1), streak:0, step:0, stage:item.stage || '', graduated:false}; S.mistakes.push(m); }
+    m.mt = now; item.lastMid = m.id;
+  }
+  save();
+}
+
+/* ---------- quiz engine ---------- */
+let Q = null;
+const bq = q => ({kind:'bank', qid:q.id, topic:q.topic, sub:q.sub, diff:q.difficulty, text:q.q, q});
+const sq = stage => subnetItem(stage || '');
+function startQuiz(mode, arg) {
+  let items = [], label = '', deferred = false;
+  if (mode === 'mix') { items = rankQuestions(B.questions).slice(0, 10).map(bq); items = shuffle(items); label = '確認クイズ(10問)'; }
+  else if (mode === 'material') { items = B.questions.filter(q => q.mat === arg).map(bq); label = '確認問題'; }
+  else if (mode === 'topic') { items = shuffle(B.questions.filter(q => q.topic === arg)).map(bq); if (arg === '1.6') items = items.concat([sq(), sq(), sq()]); label = arg + ' ' + topicName(arg); }
+  else if (mode === 'drill') { const ts = String(arg || '').split(','); items = rankQuestions(B.questions.filter(q => ts.includes(q.topic))).slice(0, 10).map(bq); label = '苦手トピックの集中ドリル'; }
+  else if (mode === 'new') { const seen = seenQ(), st = new Set(); B.materials.forEach(m => { if (S.done[m.id]) m.topics.forEach(x => st.add(x)); }); items = shuffle(B.questions.filter(q => st.has(q.topic) && !seen.has(q.id))).slice(0, 10).map(bq); label = '初見問題'; }
+  else if (mode === 'subnet') { const n = +arg || 10; for (let i = 0; i < n; i++) items.push(sq()); label = 'サブネット計算(' + n + '問)'; }
+  else if (mode === 'stage') { const a = String(arg || 'mask').split(':'), st = stageOf(a[0]) || STAGES[0], n = +a[1] || (st[0] === 'vlsm' ? 3 : 10); for (let i = 0; i < n; i++) items.push(sq(st[0])); label = 'サブネット: ' + st[1] + '(' + n + '問)'; }
+  else if (mode === 'test') { items = shuffle(B.questions).slice(0, 15).map(bq); for (let i = 0; i < 5; i++) items.push(sq()); label = '週末テスト(20問)'; deferred = true; }
+  else if (mode === 'review') {
+    for (const m of dueList()) {
+      if (m.kind === 'subnet') { const it = sq(m.stage); it.mid = m.id; items.push(it); }
+      else { const q = B.questions.find(x => x.id === m.qid); if (q) { const it = bq(q); it.mid = m.id; items.push(it); } }
+    }
+    label = '間違い問題の復習';
+  }
+  if (!items.length) return false;
+  Q = {mode, label, items, i:0, deferred, res:[], phase:'ask', t0:Date.now(), tq:Date.now()};
+  location.hash = mode === 'review' ? 'review' : 'quiz';
+  render(); return true;
+}
+function submitAnswer(force) {
+  const it = Q.items[Q.i]; let ok, user, correct;
+  if (it.kind === 'bank') {
+    const picked = [...document.querySelectorAll('#choices input:checked')].map(e => +e.value);
+    if (!picked.length) return;
+    const ans = it.q.answer;
+    ok = picked.length === ans.length && picked.every(x => ans.includes(x));
+    user = picked.map(x => LETTERS[x]).join(', '); correct = ans.map(x => LETTERS[x]).join(', ');
+    it.picked = picked;
+  } else {
+    const v = {}; let any = false;
+    it.f.forEach(f => { const el = $('#sn-' + f[0]); v[f[0]] = el ? String(el.value || '').trim() : ''; if (v[f[0]]) any = true; });
+    if (!any && !force) return;
+    it.v = v; it.timeout = !!force;
+    ok = it.f.every(f => normField(v[f[0]], f[3]) === normField(f[2], f[3]));
+    user = it.f.map(f => v[f[0]] || '—').join(' / '); correct = it.f.map(f => (f[3] === 'prefix' ? '/' : '') + f[2]).join(' / ');
+  }
+  Q.res[Q.i] = {ok, user, correct};
+  record(it, ok, user, correct, Q.mode);
+  if (Q.deferred) nextQuestion(); else { Q.phase = 'fb'; render(); }
+}
+function nextQuestion() {
+  Q.i++;
+  if (Q.i >= Q.items.length) {
+    Q.phase = 'done';
+    const score = Q.res.filter(r => r.ok).length;
+    S.log.push({date:today(), ts:new Date().toISOString(), mode:Q.label, score, total:Q.items.length});
+    if (S.log.length > 200) S.log = S.log.slice(-200);
+    save();
+  } else { Q.phase = 'ask'; Q.tq = Date.now(); }
+  render();
+}
+function questionHtml(it, showFb) {
+  const r = Q.res[Q.i]; let h = '';
+  if (it.kind === 'bank') {
+    const q = it.q, multi = q.answer.length > 1;
+    h += '<p class="qtext">' + rich(q.q) + '</p>' + (q.fig ? '<img class="qfig" src="' + esc(q.fig) + '" alt="図">' : '') + '<div class="choices" id="choices">';
+    q.choices.forEach((c, i) => {
+      let cls = 'choice';
+      if (showFb) { if (q.answer.includes(i)) cls += ' right'; else if ((it.picked || []).includes(i)) cls += ' wrong'; }
+      h += '<label class="' + cls + '"><input id="c-' + i + '" type="' + (multi ? 'checkbox' : 'radio') + '" name="c" value="' + i + '"' + (showFb ? ' disabled' : '') + ((it.picked || []).includes(i) ? ' checked' : '') + '><b>' + LETTERS[i] + '.</b><span>' + rich(c) + (showFb && q.why && q.why[i] ? '<small>' + rich(q.why[i]) + '</small>' : '') + '</span></label>';
+    });
+    h += '</div>';
+    if (showFb) h += '<div class="fb ' + (r.ok ? 'good' : 'bad') + '"><strong class="' + (r.ok ? 'good' : 'bad') + '">' + (r.ok ? '正解' : '不正解') + '</strong> 正答は ' + esc(r.correct) + '。' + rich(q.explain) + ' <span class="tag">' + esc(q.sub || q.topic) + '</span></div>';
+  } else {
+    const v = it.v || {};
+    h += '<p class="qtext">' + it.prompt + '</p>' + (it.limit && !showFb ? '<p class="small muted">制限時間 残り <span class="mono" id="qtimer">' + it.limit + '</span> 秒。時間が切れるとその時点の入力で採点します。</p>' : '') + '<div class="fields">';
+    it.f.forEach(f => {
+      const cls = showFb ? (normField(v[f[0]] || '', f[3]) === normField(f[2], f[3]) ? 'ok' : 'ng') : '';
+      h += '<label>' + esc(f[1]) + '<input type="text" inputmode="' + (f[3] === 'int' ? 'numeric' : f[3] === 'ip' ? 'decimal' : 'text') + '" autocomplete="off" autocapitalize="off" spellcheck="false" id="sn-' + f[0] + '" class="' + cls + '" value="' + esc(v[f[0]] || '') + '"' + (showFb ? ' disabled' : '') + '></label>';
+    });
+    h += '</div>';
+    if (showFb) h += '<div class="fb ' + (r.ok ? 'good' : 'bad') + '"><strong class="' + (r.ok ? 'good' : 'bad') + '">' + (r.ok ? '正解' : it.timeout ? '時間切れ' : '不正解') + '</strong> ' + esc(it.work) + '<br>正答: ' + it.f.map(f => esc(f[1]) + ' <span class="mono">' + esc((f[3] === 'prefix' ? '/' : '') + f[2]) + '</span>').join('、') + ' <span class="tag">1.6</span></div>';
+  }
+  return h;
+}
+function quizView() {
+  if (Q.phase === 'done') {
+    const score = Q.res.filter(r => r.ok).length, total = Q.items.length;
+    let h = '<h1>' + esc(Q.label) + ' の結果</h1><div class="grid3"><div class="stat"><b>' + score + ' / ' + total + '</b><span>正解数</span></div><div class="stat"><b>' + Math.round(score/total*100) + '%</b><span>正答率</span></div></div>';
+    h += '<div class="panel"><h2>問題ごとの結果</h2><ul class="list">';
+    Q.items.forEach((it, i) => {
+      const r = Q.res[i];
+      h += '<li><div><span class="pill ' + (r.ok ? 'good' : 'bad') + '">' + (r.ok ? '正解' : '不正解') + '</span> ' + rich(it.text) + '<div class="small muted">あなたの回答: ' + esc(r.user || '—') + ' / 正答: ' + esc(r.correct) + (it.kind === 'bank' && !r.ok ? '<br>' + rich(it.q.explain) : '') + '</div></div><span class="tag">' + esc(it.sub || it.topic) + '</span></li>';
+    });
+    h += '</ul></div><div class="row"><button class="primary" data-act="quiz-close">終わる</button><a class="btn" href="#today">今日のメニューへ</a><a class="btn" href="#weak">分析を見る</a></div>';
+    return h;
+  }
+  const it = Q.items[Q.i], fb = Q.phase === 'fb';
+  let h = '<div class="row" style="justify-content:space-between"><h1>' + esc(Q.label) + '</h1><span class="mono muted">' + (Q.i+1) + ' / ' + Q.items.length + '</span></div><div class="bar"><i style="width:' + (Q.i/Q.items.length*100) + '%"></i></div>';
+  h += '<div class="panel">' + questionHtml(it, fb);
+  if (fb) {
+    const r = Q.res[Q.i];
+    if (!r.ok && it.lastMid) {
+      const m = S.mistakes.find(x => String(x.id) === String(it.lastMid));
+      h += '<div class="row small"><span class="muted">間違えた原因:</span>' + CAUSES.map(c => '<button class="chip' + (m && m.cause === c ? ' on' : '') + '" data-act="cause" data-id="' + esc(it.lastMid) + '" data-c="' + c + '">' + c + '</button>').join('') + '</div>';
+    }
+    h += '<div class="row"><button class="primary" data-act="next">' + (Q.i+1 >= Q.items.length ? '結果を見る' : '次の問題') + '</button>' + (!r.ok ? '<button data-act="ask-tutor">AI講師に解説を頼む</button>' : '') + '</div>';
+  } else {
+    h += '<div class="row"><button class="primary" data-act="submit">回答する</button>' + (Q.deferred ? '<span class="small muted">正誤は最後にまとめて表示します</span>' : '') + '</div>';
+  }
+  h += '</div><div><button data-act="quiz-close">中断する</button></div>';
+  return h;
+}
+
+/* ---------- views ---------- */
+const V = {};
+function menuItemHtml(it) {
+  const done = itemDone(it); let title = '', act = '';
+  if (it.type === 'review') { title = '間違い問題の復習'; act = '<button class="primary" data-act="start" data-mode="review">' + dueList().length + '問を復習</button>'; }
+  else if (it.type === 'material') { const m = matById(it.id); title = '教材: ' + (m ? m.title : it.id); act = '<button class="primary" data-act="open" data-id="' + esc(it.id) + '">読む</button><button data-act="start" data-mode="material" data-arg="' + esc(it.id) + '">確認問題</button>'; }
+  else if (it.type === 'drill') { title = '苦手トピックの集中ドリル ' + it.n + '問'; act = '<button class="primary" data-act="start" data-mode="drill" data-arg="' + esc(it.topics.join(',')) + '">解く</button>'; }
+  else if (it.type === 'new') { title = '初見問題 ' + it.n + '問'; act = '<button class="primary" data-act="start" data-mode="new">解く</button>'; }
+  else if (it.type === 'subnet') { const st = stageOf(it.stage); title = 'サブネット計算' + (st ? '「' + st[1] + '」' : '') + ' ' + it.n + '問'; act = st ? '<button class="primary" data-act="start" data-mode="stage" data-arg="' + st[0] + ':' + it.n + '">解く</button>' : '<button class="primary" data-act="start" data-mode="subnet" data-arg="' + it.n + '">解く</button>'; }
+  else if (it.type === 'lab') { const l = (B.labs || []).find(x => x.id === it.id); title = 'コマンド演習: ' + (l ? l.title : it.id); act = '<a class="btn" href="#lab">演習を開く</a>'; }
+  else { title = '教材の準備'; }
+  return '<li class="' + (done ? 'done' : '') + '"><div class="mt"><span>' + esc(title) + '</span>' + (it.min ? '<span class="tag">約' + it.min + '分</span>' : '') + (done ? '<span class="pill good">完了</span>' : '') + '</div><div></div><div class="why">' + esc(it.why) + '</div>' + (act && !done ? '<div></div><div class="row">' + act + '</div>' : '') + '</li>';
+}
+V.today = () => {
+  const t = today(), ex = B.exam, left = ex.date ? diffDays(t, ex.date) : null, dayNo = diffDays(ex.start, t) + 1, wk = curWeek(), week = B.weeks[wk-1];
+  const due = dueList().length, mats = B.materials, done = mats.filter(m => S.done[m.id]).length;
+  let h = '<h1>今日の学習メニュー</h1><div class="grid3">';
+  h += ex.date ? '<div class="stat"><b>' + (left >= 0 ? left : 0) + '</b><span>受験目標日(' + esc(ex.date) + ')まで残り日数</span></div>' : '<div class="stat"><b>未設定</b><span>受験目標日</span></div>';
+  h += '<div class="stat"><b>第' + wk + '週</b><span>' + (!B.plan ? '学習計画は未設定' : dayNo >= 1 ? '学習 ' + dayNo + ' 日目' : '開始前') + '</span></div>';
+  h += '<div class="stat"><b>' + due + '</b><span>今日復習する間違い問題</span></div></div>';
+  if (!sync.ready) { h += '<div class="panel"><p class="muted">学習記録を読み込んでいます。読み込みが終わると今日のメニューが表示されます。</p></div>'; return h; }
+  { const pct = mats.length ? Math.round(done / mats.length * 100) : 0, circ = 2 * Math.PI * 34;
+    const cheer = done === 0 ? '最初の一歩は、今日のメニューを開くことから。' : pct < 50 ? '少しずつ進んでいます。この調子でいきましょう。' : pct < 100 ? '半分を超えました。ゴールが見えてきました。' : '全教材を読了しました。あとは演習で仕上げましょう。';
+    h += '<div class="panel hero"><svg class="ring" viewBox="0 0 84 84" role="img" aria-label="教材の読了 ' + pct + '%"><circle class="trk" cx="42" cy="42" r="34"></circle><circle class="val" cx="42" cy="42" r="34" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + (circ * (1 - (mats.length ? done / mats.length : 0))).toFixed(1) + '"></circle><text x="42" y="48" text-anchor="middle">' + pct + '%</text></svg><div><div class="big">教材 ' + done + ' / ' + mats.length + ' 読了</div><p class="small muted">' + cheer + '</p></div></div>'; }
+  const menu = S.menu && S.menu.date === t ? S.menu : null;
+  if (menu) {
+    const tasks = menu.items.filter(x => x.type !== 'note'), nd = tasks.filter(itemDone).length, mins = menu.items.reduce((x, i) => x + (i.min || 0), 0);
+    h += '<div class="panel"><div class="row" style="justify-content:space-between"><h2>' + esc(t) + ' のメニュー</h2><span class="mono muted">' + nd + ' / ' + tasks.length + ' 完了・約' + mins + '分</span></div><div class="bar"><i style="width:' + (tasks.length ? nd/tasks.length*100 : 0) + '%"></i></div>';
+    h += '<p class="small muted">第' + wk + '週: ' + esc(week.title) + '(公式トピック ' + esc(week.topics) + ')</p>';
+    h += menu.items.length ? '<ol class="menu">' + menu.items.map(menuItemHtml).join('') + '</ol>' : '<p>今日のメニューはありません。</p>';
+    if (tasks.length && nd === tasks.length) h += '<div class="fb good">今日のメニューは完了です。余力があればクイズかサブネット計算を追加で解けます。</div>';
+    h += '<div class="row"><button data-act="regen">今の記録でメニューを作り直す</button></div></div>';
+  }
+  const y = addDays(t, -1), ya = allAtt().filter(a => a.date === y), tmr = S.mistakes.filter(m => !m.graduated && m.next_review === addDays(t, 1)).length;
+  h += '<div class="panel"><h2>メニューの根拠</h2><ul class="list">';
+  h += '<li><div>昨日の回答</div><span class="mono">' + (ya.length ? ya.filter(a => a.ok).length + ' / ' + ya.length + ' 正解' : '記録なし') + '</span></li>';
+  h += '<li><div>明日が期限の復習</div><span class="mono">' + tmr + '問</span></li>';
+  h += '<li><div>公開済みの教材</div><span class="mono">' + done + ' / ' + mats.length + ' 読了</span></li>';
+  { const rd = readiness(); h += '<li><div>合格準備度(学習上の目安)</div><span class="row"><span class="mono">' + (rd.score === null ? 'データ不足' : rd.score + ' / 100') + '</span><a class="btn" href="#weak">分析を見る</a></span></li>'; }
+  h += '</ul><p class="small muted">メニューは毎日、その時点の正答率、復習の期限、計画の進み具合から作ります。苦手対策は1日の3割までに抑え、新しい範囲の進行を止めません。</p></div>';
+  if (!B.plan) h += '<div class="panel"><p class="small muted">個人用の学習計画(plan.local.json)が見つからないため、今日を第1週の1日目として表示しています。教材、クイズ、演習はそのまま使えます。</p></div>';
+  if (!S.booked && ex.book_by) h += '<div class="panel"><h2>試験の予約</h2><p>' + esc(ex.book_by) + ' までにピアソンVUEで予約します。v1.1は2027年2月初めで終了するため、' + (ex.date ? '受験目標日(' + esc(ex.date) + ')前後' : '希望日') + 'の枠を早めに確保してください。</p><div><button data-act="booked">予約した</button></div></div>';
+  if (S.log.length) { h += '<div class="panel"><h2>最近の結果</h2><ul class="list">' + S.log.slice(-5).reverse().map(l => '<li><div>' + esc(l.mode) + '<div class="small muted">' + esc(l.date) + '</div></div><span class="mono">' + l.score + ' / ' + l.total + '</span></li>').join('') + '</ul></div>'; }
+  return h;
+};
+let openMat = null;
+V.materials = () => {
+  if (openMat) {
+    const m = matById(openMat);
+    let h = '<div><button data-act="close-mat">教材一覧へ戻る</button></div><div class="panel"><div class="doc" id="doc">' + (mdCache[m.id] || '<p class="muted">読み込み中…</p>') + '</div></div>';
+    h += '<div class="row"><button class="primary" data-act="start" data-mode="material" data-arg="' + m.id + '">確認問題を解く</button><button data-act="toggle-done" data-id="' + m.id + '">' + (S.done[m.id] ? '読了を取り消す' : '読み終えた') + '</button></div>';
+    if (!mdCache[m.id]) loadMat(m);
+    return h;
+  }
+  let h = '<h1>教材</h1>';
+  B.weeks.forEach(w => {
+    const ms = B.materials.filter(m => m.week === w.n);
+    h += '<div class="panel"><h2>第' + w.n + '週' + (B.plan ? ' <span class="small muted">' + esc(w.from) + ' から</span>' : '') + '</h2><p class="small muted">' + esc(w.title) + '</p>';
+    if (ms.length) h += '<ul class="list">' + ms.map(m => '<li><div>' + esc(m.title) + (S.done[m.id] ? ' <span class="pill good">読了</span>' : '') + '</div><button data-act="open" data-id="' + m.id + '">読む</button></li>').join('') + '</ul>';
+    else h += '<p class="small">準備中。その週に入るときに追加します。</p>';
+    h += '</div>';
+  });
+  return h;
+};
+async function loadMat(m) {
+  try {
+    const r = await fetch(m.file); if (!r.ok) throw 0;
+    const md = (await r.text()).split(/\n## \d+\. 確認問題/)[0];
+    mdCache[m.id] = marked.parse(md).replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, '</table></div>');
+  } catch (e) { mdCache[m.id] = '<p>教材を読み込めませんでした。ページを開き直してください。</p>'; }
+  if (openMat === m.id && route() === 'materials') render();
+}
+V.quiz = () => {
+  if (Q && Q.mode !== 'review') return quizView();
+  let h = '<h1>クイズ</h1><div class="panel"><ul class="list">';
+  h += '<li><div>確認クイズ<div class="small muted">前回間違えた問題と未回答の問題を優先して10問。1問ごとに解説</div></div><button class="primary" data-act="start" data-mode="mix">始める</button></li>';
+  h += '<li><div>サブネット計算<div class="small muted">毎回新しい問題を10問。4項目をまとめて答える</div></div><button data-act="start" data-mode="subnet">始める</button></li>';
+  h += '<li><div>週末テスト<div class="small muted">選択問題15問とサブネット計算5問。正誤は最後に表示</div></div><button data-act="start" data-mode="test">始める</button></li>';
+  h += '</ul></div>';
+  const ss = stageStats(), rec = stageRec();
+  h += '<div class="panel"><h2>サブネット段階別トレーニング</h2><p class="small muted">直近10問の正答率が90%以上になると合格です。問題は毎回新しく作り、回答はすべて記録します。</p><ul class="list">';
+  STAGES.forEach((x, i) => { const y = ss[x[0]]; h += '<li><div>' + (i+1) + '. ' + esc(x[1]) + (x[0] === 'all' ? ' <span class="tag">任意</span>' : y.pass ? ' <span class="pill good">合格</span>' : rec && rec[0] === x[0] ? ' <span class="pill warn">次はここ</span>' : '') + '<div class="small muted">' + (x[2] ? esc(x[2]) + '。' : '') + (y.n ? '直近' + y.n + '問は正答率 ' + pct(y.acc) + '。累計 ' + y.total + '問' : '未回答') + '</div></div><button data-act="start" data-mode="stage" data-arg="' + x[0] + '">始める</button></li>'; });
+  h += '</ul></div><div class="panel"><h2>トピック別</h2><ul class="list">';
+  Object.keys(B.topics).forEach(t => { const n = B.questions.filter(q => q.topic === t).length; if (n) h += '<li><div><span class="tag">' + t + '</span> ' + esc(B.topics[t]) + '</div><button data-act="start" data-mode="topic" data-arg="' + t + '">' + n + '問' + (t === '1.6' ? ' + 計算3問' : '') + '</button></li>'; });
+  h += '</ul></div><p class="small muted">分野別ミニ模試と本番形式の模擬試験は、問題数がそろい次第追加します。</p>';
+  return h;
+};
+V.review = () => {
+  if (Q && Q.mode === 'review') return quizView();
+  const due = dueList(), open = S.mistakes.filter(m => !m.graduated);
+  let h = '<h1>間違い問題の復習</h1><div class="grid3"><div class="stat"><b>' + due.length + '</b><span>今日が期限</span></div><div class="stat"><b>' + open.length + '</b><span>未卒業</span></div><div class="stat"><b>' + (S.mistakes.length - open.length) + '</b><span>卒業(30日後の復習まで正解)</span></div></div>';
+  h += '<div class="row"><button class="primary" data-act="start" data-mode="review"' + (due.length ? '' : ' disabled') + '>今日の' + due.length + '問を復習する</button></div>';
+  if (!S.mistakes.length) h += '<div class="panel"><p>まだ記録がありません。クイズで間違えた問題がここに入り、翌日、3日後、7日後、14日後、30日後の順にもう一度出題されます。続けて正解すると間隔が1つ飛びます(難しい問題は飛ばしません)。30日後の復習に正解すると卒業です。</p></div>';
+  else {
+    h += '<div class="panel"><h2>記録</h2><ul class="list">' + open.slice().sort((a, b) => a.next_review < b.next_review ? -1 : 1).map(m => '<li><div>' + rich(m.kind === 'subnet' ? 'サブネット計算 ' + m.question : m.question) + '<div class="small muted">あなたの回答: ' + esc(m.user_answer || '—') + ' / 正答: ' + esc(m.correct_answer) + (m.cause ? ' / 原因: ' + esc(m.cause) : '') + '</div></div><span class="row"><span class="tag">' + esc(m.topic) + '</span><span class="tag">' + STEPS[typeof m.step === 'number' ? m.step : 0] + '日間隔</span><span class="pill ' + (m.next_review <= today() ? 'bad' : 'warn') + '">次回 ' + esc(m.next_review) + '</span></span></li>').join('') + '</ul></div>';
+  }
+  return h;
+};
+/* ---------- analysis ---------- */
+const accOf = l => l.length ? l.filter(a => a.ok).length/l.length : null;
+function domainStats() {
+  const T = topicStats(), dom = {};
+  for (let d = 1; d <= 6; d++) dom[d] = {w:0, wok:0, cov:0, n:0, ok:0};
+  for (const t in T) { const x = dom[+t[0]]; if (!x) continue; x.w += T[t].w; x.wok += T[t].wok; x.n += T[t].asked; x.ok += T[t].correct; if (t !== '1.0' && T[t].asked >= 3) x.cov++; }
+  for (let d = 1; d <= 6; d++) { const x = dom[d]; x.coverage = Math.min(1, x.cov/BLUEPRINT[d]); x.mastery = x.w ? x.wok/x.w : null; }
+  return dom;
+}
+function readiness() {   // a study yardstick, not a pass probability
+  const dom = domainStats(), at = allAtt();
+  let cover = 0, mNum = 0, mDen = 0;
+  for (let d = 1; d <= 6; d++) { cover += WEIGHT[d]*dom[d].coverage; if (dom[d].mastery !== null) { mNum += WEIGHT[d]*dom[d].mastery; mDen += WEIGHT[d]; } }
+  cover /= 100;
+  const firsts = at.filter(a => a.kind === 'bank' && a.first).slice(-50), revs = at.filter(a => a.mode === 'review').slice(-30);
+  const tests = S.log.filter(l => /テスト|模試|模擬/.test(l.mode || '') && l.total >= 20).slice(-3);
+  const parts = [
+    {name:'分野別習熟度', w:40, v:mDen ? mNum/mDen : null, note:'学習済みトピックの習熟度を公式配点で重み付け'},
+    {name:'初見問題の正答率', w:30, v:firsts.length >= 10 ? accOf(firsts) : null, note:'初めて解いた問題。直近50問(10問から算出)'},
+    {name:'復習の定着率', w:20, v:revs.length >= 5 ? accOf(revs) : null, note:'間違い問題の解き直し。直近30問(5問から算出)'},
+    {name:'テスト成績', w:10, v:tests.length ? tests.reduce((x, l) => x + l.score/l.total, 0)/tests.length : null, note:'直近3回の週末テスト・模試'}
+  ];
+  let num = 0, den = 0; parts.forEach(p => { if (p.v !== null) { num += p.w*p.v; den += p.w; } });
+  const skill = den ? num/den : null;
+  return {parts, dom, skill, cover, score:skill === null ? null : Math.round(skill*cover*100), n:at.length, enough:at.length >= 30 && den >= 70};
+}
+function tendencies() {
+  const at = allAtt().filter(a => a.kind !== 'lab'), bank = at.filter(a => a.kind === 'bank'), wrong = at.filter(a => !a.ok), qmap = {}; B.questions.forEach(q => { qmap[q.id] = q; });
+  const byDiff = [1, 2, 3].map(d => { const l = bank.filter(a => a.diff === d); return {d, n:l.length, acc:accOf(l)}; });
+  const multi = bank.filter(a => qmap[a.qid] && qmap[a.qid].answer.length > 1), single = bank.filter(a => qmap[a.qid] && qmap[a.qid].answer.length === 1);
+  const wc = {}; wrong.forEach(a => { if (a.kind === 'bank') wc[a.qid] = (wc[a.qid] || 0) + 1; });
+  const repeat = Object.keys(wc).filter(k => wc[k] >= 2 && qmap[k]).sort((a, b) => wc[b] - wc[a]).slice(0, 5).map(k => ({q:qmap[k], n:wc[k]}));
+  const causes = {}; S.mistakes.forEach(m => { const k = m.cause || '未分類'; causes[k] = (causes[k] || 0) + 1; });
+  const firsts = bank.filter(a => a.first), reps = bank.filter(a => !a.first);
+  return {byDiff, multi:{n:multi.length, acc:accOf(multi)}, single:{n:single.length, acc:accOf(single)}, repeat, causes,
+    first:{n:firsts.length, acc:accOf(firsts)}, rep:{n:reps.length, acc:accOf(reps)}, wrongN:wrong.length, total:at.length};
+}
+function suggestions() {   // what to study next, from the records; most urgent first
+  const out = [], T = topicStats(), td = tendencies(), t = today(), due = dueList().length;
+  const btn = (label, mode, arg) => '<button class="chip" data-act="start" data-mode="' + mode + '"' + (arg !== undefined ? ' data-arg="' + esc(arg) + '"' : '') + '>' + label + '</button>';
+  if (due) out.push({t:'期限が来た間違い問題を解き直す', why:due + '問が今日の期限です。間隔どおりに解くと定着します。', act:btn('復習する', 'review')});
+  const planDate = m => { const d = B.days.find(x => x.materials.includes(m.id)); return d ? d.date : (B.weeks[m.week-1] || {}).from || t; };
+  const late = B.materials.filter(m => !S.done[m.id] && planDate(m) < t);
+  if (late.length) out.push({t:'未読の教材を読む', why:'まだ読んでいない教材が' + late.length + '本あります。最初は「' + late[0].title + '」です。', act:'<button class="chip" data-act="open" data-id="' + esc(late[0].id) + '">読む</button>'});
+  const hasQ = x => B.questions.some(q => q.topic === x);
+  const weak = Object.keys(T).filter(x => T[x].asked >= 3 && T[x].mastery < 0.8).map(x => ({t:x, s:T[x], pri:(1 - T[x].mastery)*(WEIGHT[x[0]] || 0)})).sort((a, b) => b.pri - a.pri);
+  if (weak.length) { const w = weak[0]; out.push({t:w.t + ' ' + topicName(w.t) + ' を集中して解く', why:'習熟度が' + pct(w.s.mastery) + '(' + w.s.asked + '問)で、配点を掛けた優先度が最も高いトピックです。', act:hasQ(w.t) ? btn('解く', 'drill', w.t) : ''}); }
+  if (td.first.n >= 10 && td.rep.n >= 5 && td.first.acc < td.rep.acc - 0.2) out.push({t:'初見問題を増やす', why:'初見の正答率が' + pct(td.first.acc) + '、2回目以降が' + pct(td.rep.acc) + 'です。答えを覚えているだけの可能性があるので、まだ解いていない問題で確かめます。', act:btn('初見問題を解く', 'new')});
+  if (td.multi.n >= 5 && td.single.n >= 5 && td.multi.acc < td.single.acc - 0.2) out.push({t:'複数選択の問題は選ぶ数を先に確かめる', why:'複数選択の正答率が' + pct(td.multi.acc) + '、単一選択が' + pct(td.single.acc) + 'です。「2つ選べ」などの条件と、選択肢を1つずつ正誤判定する解き方を確認してください。', act:''});
+  if ((td.causes['計算ミス'] || 0) >= 3) { const r = stageRec(); if (r) out.push({t:'サブネット計算の段階「' + r[1] + '」を練習する', why:'原因が「計算ミス」の間違いが' + td.causes['計算ミス'] + '件あります。', act:btn('練習する', 'stage', r[0])}); }
+  if ((td.causes['読み違い'] || 0) >= 3) out.push({t:'回答前に条件を声に出して確認する', why:'原因が「読み違い」の間違いが' + td.causes['読み違い'] + '件あります。知識ではなく読み方の問題です。', act:''});
+  if ((td.causes['コマンド忘れ'] || 0) >= 2) out.push({t:'コマンド演習をやり直す', why:'原因が「コマンド忘れ」の間違いが' + td.causes['コマンド忘れ'] + '件あります。', act:'<a class="btn" href="#lab">演習を開く</a>'});
+  if (S.done.ipv4 || allAtt().some(a => a.kind === 'subnet')) { const st = stageStats(), r = stageRec(); if (r && !out.some(x => x.t.includes('サブネット計算の段階'))) out.push({t:'サブネット計算の段階「' + r[1] + '」を合格にする', why:(st[r[0]].n ? '直近' + st[r[0]].n + '問の正答率は' + pct(st[r[0]].acc) + 'です。' : 'まだ回答がありません。') + '合格は直近10問で90%以上です。', act:btn('練習する', 'stage', r[0])}); }
+  if (!out.length) out.push({t:'今日のメニューを進める', why:allAtt().length ? '目立った弱点はありません。計画どおりに新しい範囲へ進みます。' : 'まだ回答の記録がありません。メニューの順に進めると、ここに提案が出ます。', act:'<a class="btn" href="#today">今日のメニューへ</a>'});
+  return out.slice(0, 5);
+}
+let aiText = '', aiState = '';
+function aiPrompt() {
+  const T = topicStats(), td = tendencies(), rd = readiness(), qmap = {}; B.questions.forEach(q => { qmap[q.id] = q; });
+  const lines = ['あなたはCCNA 200-301 v1.1 の学習コーチです。下の学習記録だけを根拠に、日本語で次の3点を簡潔に述べてください。(1) 間違いの傾向(知識の穴か、問題文の読み方か、初見への弱さか)。(2) 根拠にした数字。(3) 次の3日間でやること。記録にないことを推測で断定しないでください。新しい技術的事実やコマンドは書かないでください。回答の速さには触れないでください。', '', '## トピック別(習熟度、回答数、初見正答率、復習正答率)'];
+  Object.keys(T).sort().forEach(t => { const x = T[t]; lines.push(t + ' ' + topicName(t) + ': ' + pct(x.mastery) + ', ' + x.asked + '問, 初見' + (x.fn ? pct(x.fok/x.fn) : '-') + ', 復習' + (x.rn ? pct(x.rok/x.rn) : '-')); });
+  lines.push('', '## 全体', '合格準備度(目安): ' + (rd.score === null ? 'データ不足' : rd.score) + ' / 範囲カバー率 ' + pct(rd.cover), '難易度別正答率: ' + td.byDiff.map(d => '難易度' + d.d + '=' + (d.acc === null ? '-' : pct(d.acc)) + '(' + d.n + '問)').join(', '), '複数選択の正答率: ' + (td.multi.acc === null ? '-' : pct(td.multi.acc)) + ' / 単一選択: ' + (td.single.acc === null ? '-' : pct(td.single.acc)), '初見の正答率: ' + (td.first.acc === null ? '-' : pct(td.first.acc)) + ' / 2回目以降: ' + (td.rep.acc === null ? '-' : pct(td.rep.acc)), '本人が付けた原因: ' + Object.keys(td.causes).map(k => k + td.causes[k] + '件').join(', '), '', '## 直近の誤答(問題、選んだ選択肢、その選択肢が誤りである理由)');
+  allAtt().filter(a => !a.ok && a.kind === 'bank' && qmap[a.qid]).slice(-12).forEach(a => { const q = qmap[a.qid], idx = String(a.user || '').split(',').map(x => LETTERS.indexOf(x.trim())).filter(i => i >= 0 && !q.answer.includes(i)); lines.push('- [' + q.sub + '] ' + q.q + ' / 選択: ' + (idx.map(i => q.choices[i]).join(' | ') || a.user) + ' / 理由: ' + (idx.map(i => q.why[i]).join(' ') || '-')); });
+  return lines.join('\n').slice(0, 12000);
+}
+async function aiAnalyze() {
+  if (!sample || aiState === 'busy') return;
+  aiState = 'busy'; aiText = ''; render();
+  try { const r = await sample(aiPrompt(), {cache:{gcTime:1800000}, onText:u => { const el = $('#aiout'); if (el) el.innerHTML = aiHtml(u.text); }}); aiText = r.text; aiState = 'done'; }
+  catch (e) { const c = e && e.code; aiText = (e && e.text) || ''; aiState = c === 'rate_limited' ? '利用上限に達しました。時間をおいて試してください。' : c === 'not_granted' || c === 'sampling_disabled' ? 'この表示ではAIの分析を使えません。' : '分析を取得できませんでした。もう一度試してください。'; }
+  if (route() === 'weak') render();
+}
+V.weak = () => {
+  const T = topicStats(), rows = Object.keys(T).map(t => ({t, s:T[t], pri:(1 - T[t].mastery)*(WEIGHT[t[0]] || 0)})), rd = readiness(), td = tendencies();
+  let h = '<h1>弱点分析</h1>';
+  h += '<div class="panel"><div class="row" style="justify-content:space-between"><h2>合格準備度</h2><span class="pill warn">学習上の目安。実際の合格確率ではありません</span></div>';
+  if (rd.score === null) h += '<p>まだ回答の記録がありません。問題を解くと算出します。</p>';
+  else {
+    const band = rd.score >= 85 ? '受験できる水準(内部目標)' : rd.score >= 70 ? '仕上げの段階' : rd.score >= 40 ? '範囲を広げている段階' : '基礎を固めている段階';
+    h += '<div class="grid3"><div class="stat"><b>' + rd.score + '<span style="font-size:14px"> / 100</span></b><span>合格準備度: ' + band + '</span></div><div class="stat"><b>' + pct(rd.skill) + '</b><span>学習済み範囲での実力</span></div><div class="stat"><b>' + pct(rd.cover) + '</b><span>試験範囲のカバー率(配点で重み付け)</span></div></div>';
+    h += '<p class="small muted">合格準備度 = 学習済み範囲での実力 × 試験範囲のカバー率。まだ学んでいない範囲は0点として扱うので、序盤は低く出ます。' + (rd.enough ? '' : '回答数が少ないため、今の値は参考程度です(30問以上で安定します。現在' + rd.n + '問)。') + '</p>';
+    h += '<div class="tw"><table><tr><th>評価項目</th><th class="num">重み</th><th class="num">現在</th><th>内容</th></tr>' + rd.parts.map(p => '<tr><td>' + p.name + '</td><td class="num">' + p.w + '%</td><td class="num">' + (p.v === null ? 'データ不足' : pct(p.v)) + '</td><td class="small">' + p.note + '</td></tr>').join('') + '</table></div><p class="small muted">データ不足の項目は除き、残りの項目の重みで計算します。</p>';
+  }
+  h += '</div>';
+  h += '<div class="panel"><h2>次に学習すべき内容</h2><ol class="menu">' + suggestions().map(x => '<li><div class="mt"><span>' + esc(x.t) + '</span></div><div></div><div class="why">' + esc(x.why) + '</div>' + (x.act ? '<div></div><div class="row">' + x.act + '</div>' : '') + '</li>').join('') + '</ol></div>';
+  if (!rows.length) return h + '<div class="panel"><p>まだ回答の記録がありません。クイズを解くと、分野別の習熟度、苦手トピック、初見と復習の比較、間違いの傾向がここに表示されます。</p></div>';
+  h += '<div class="panel"><h2>分野別習熟度</h2><div class="tw"><table><tr><th>分野</th><th class="num">配点</th><th class="num">習熟度</th><th class="num">正答率</th><th class="num">回答数</th><th class="num">学習済みトピック</th></tr>';
+  for (let d = 1; d <= 6; d++) { const x = rd.dom[d]; h += '<tr><td class="w">' + d + '.0 ' + DOMAIN[d] + '</td><td class="num">' + WEIGHT[d] + '%</td><td class="num">' + (x.mastery === null ? '—' : pct(x.mastery)) + '</td><td class="num">' + (x.n ? pct(x.ok/x.n) : '—') + '</td><td class="num">' + x.n + '</td><td class="num">' + x.cov + ' / ' + BLUEPRINT[d] + '</td></tr>'; }
+  h += '</table></div><p class="small muted">習熟度は最近の回答ほど重く数えた正答率(1週間前の回答は半分の重み)。学習済みトピックは3問以上回答した公式トピックの数です。</p></div>';
+  const ranked = rows.filter(r => r.s.asked >= 3).sort((a, b) => b.pri - a.pri), thin = rows.filter(r => r.s.asked < 3);
+  const fr = x => x.fn ? pct(x.fok/x.fn) : '—', rr = x => x.rn ? pct(x.rok/x.rn) : '—';
+  h += '<div class="panel"><h2>苦手トピックランキング</h2><p class="small muted">優先度 = (1 − 習熟度) × 分野の配点。3問以上回答したトピックを優先度の高い順に並べています。</p>';
+  if (ranked.length) h += '<div class="tw"><table><tr><th class="num">順位</th><th>トピック</th><th class="num">習熟度</th><th class="num">正答率</th><th class="num">初見</th><th class="num">復習</th><th class="num">回答数</th><th class="num">優先度</th><th></th></tr>' + ranked.map((r, i) => '<tr><td class="num">' + (i+1) + '</td><td class="w"><span class="tag">' + esc(r.t) + '</span> ' + esc(topicName(r.t)) + '</td><td class="num">' + pct(r.s.mastery) + '</td><td class="num">' + pct(r.s.rate) + '</td><td class="num">' + fr(r.s) + '</td><td class="num">' + rr(r.s) + '</td><td class="num">' + r.s.asked + '</td><td class="num">' + r.pri.toFixed(1) + '</td><td>' + (B.questions.some(q => q.topic === r.t) ? '<button class="chip" data-act="start" data-mode="drill" data-arg="' + esc(r.t) + '">解く</button>' : '') + '</td></tr>').join('') + '</table></div>';
+  else h += '<p>3問以上回答したトピックがまだありません。</p>';
+  if (thin.length) h += '<p class="small muted">データ不足(3問未満):</p><div class="row">' + thin.map(r => '<span class="tag">' + esc(r.t) + ' ' + esc(topicName(r.t)) + ' ' + r.s.correct + '/' + r.s.asked + '</span>').join('') + '</div>';
+  h += '</div>';
+  h += '<div class="panel"><h2>初見問題と復習問題の比較</h2><div class="grid3"><div class="stat"><b>' + (td.first.acc === null ? '—' : pct(td.first.acc)) + '</b><span>初見の正答率(' + td.first.n + '問)</span></div><div class="stat"><b>' + (td.rep.acc === null ? '—' : pct(td.rep.acc)) + '</b><span>2回目以降の正答率(' + td.rep.n + '問)</span></div></div><p class="small muted">' + (td.first.n < 10 || td.rep.n < 5 ? '比較にはもう少し回答が必要です(初見10問、2回目以降5問から)。' : td.first.acc < td.rep.acc - 0.2 ? '2回目以降だけ高い状態です。答えを覚えている可能性があるので、初見問題で確かめてください。本番は全問が初見です。' : td.rep.acc < td.first.acc - 0.1 ? '解き直しの正答率が初見より低い状態です。解説を読んだあと、理由を自分の言葉で説明できるか確かめてください。' : '初見と2回目以降の差は小さく、理解にもとづいて解けています。') + '</p></div>';
+  const ss = stageStats();
+  if (STAGES.some(x => ss[x[0]].n)) h += '<div class="panel"><h2>サブネット計算の段階</h2><div class="tw"><table><tr><th>段階</th><th class="num">正答率</th><th class="num">直近</th><th class="num">累計</th><th>判定</th></tr>' + STAGES.filter(x => ss[x[0]].n).map(x => { const y = ss[x[0]]; return '<tr><td class="w">' + esc(x[1]) + '</td><td class="num">' + pct(y.acc) + '</td><td class="num">' + y.n + '問</td><td class="num">' + y.total + '問</td><td>' + (x[0] === 'all' ? '<span class="tag">任意</span>' : y.pass ? '<span class="pill good">合格</span>' : '<span class="pill warn">練習中</span>') + '</td></tr>'; }).join('') + '</table></div><p class="small muted">合格は直近10問の正答率が90%以上です。</p></div>';
+  h += '<div class="panel"><h2>間違いの傾向</h2><ul class="list">';
+  h += '<li><div>難易度別の正答率</div><span class="row">' + td.byDiff.map(d => '<span class="tag">難易度' + d.d + ' ' + (d.acc === null ? '—' : pct(d.acc)) + '(' + d.n + '問)</span>').join('') + '</span></li>';
+  h += '<li><div>単一選択と複数選択</div><span class="row"><span class="tag">単一 ' + (td.single.acc === null ? '—' : pct(td.single.acc)) + '(' + td.single.n + '問)</span><span class="tag">複数 ' + (td.multi.acc === null ? '—' : pct(td.multi.acc)) + '(' + td.multi.n + '問)</span></span></li>';
+  h += '<li><div>自分で付けた原因</div><span class="row">' + (Object.keys(td.causes).length ? Object.keys(td.causes).map(k => '<span class="tag">' + esc(k) + ' ' + td.causes[k] + '件</span>').join('') : '<span class="muted">記録なし</span>') + '</span></li></ul>';
+  if (td.repeat.length) h += '<h2>2回以上間違えた問題</h2><ul class="list">' + td.repeat.map(x => '<li><div>' + rich(x.q.q) + '</div><span class="row"><span class="tag">' + esc(x.q.sub) + '</span><span class="pill bad">' + x.n + '回</span></span></li>').join('') + '</ul>';
+  h += '</div>';
+  if (sampleState === 'ok' && td.total >= 10) {
+    h += '<div class="panel"><h2>AIによる傾向の読み取り</h2><p class="small muted">上の数字と直近の誤答をAIに渡し、傾向と次の3日間の進め方を文章にします。AIがその場で書くため、数字の解釈に誤りが含まれる可能性があります。あなたのClaudeの利用枠を使います。</p><div class="row"><button data-act="ai-analyze"' + (aiState === 'busy' ? ' disabled' : '') + '>' + (aiText ? 'もう一度分析する' : 'AIに分析させる') + '</button></div>';
+    if (aiState === 'busy') h += '<div class="msg ai" id="aiout">分析しています…</div>'; else if (aiText) h += '<div class="msg ai" id="aiout">' + aiHtml(aiText) + '</div>';
+    if (aiState && aiState !== 'busy' && aiState !== 'done') h += '<p class="small" style="color:var(--bad)">' + esc(aiState) + '</p>';
+    h += '</div>';
+  }
+  return h;
+};
+
+/* ---------- backup: export, integrity check, restore ---------- */
+let importDraft = '', importCheck = null, exportText = '', backupNote = '', downloads = null;
+function buildExport() {
+  const data = {state:clone(S), attempts:clone(allAtt())};
+  return {app:'ccna-ultimate', format:1, exported:new Date().toISOString(), device:DEV, bank:B ? B.version || 1 : null,
+    counts:{attempts:data.attempts.length, mistakes:data.state.mistakes.length, done:Object.keys(data.state.done).length}, checksum:hash(JSON.stringify(data)), data};
+}
+function validateImport(text) {
+  const errors = [], warnings = []; let o = null;
+  try { o = JSON.parse(text); } catch (e) { return {ok:false, errors:['JSONとして読み取れません。ファイルが途中で切れているか、別のファイルです。'], warnings}; }
+  if (!isObj(o) || o.app !== 'ccna-ultimate') return {ok:false, errors:['CCNA Ultimateのバックアップではありません。'], warnings};
+  if (o.format !== 1) errors.push('対応していない形式番号です: ' + o.format);
+  if (!isObj(o.data) || !isObj(o.data.state) || !Array.isArray(o.data.attempts)) return {ok:false, errors:errors.concat(['学習記録の本体(data.state、data.attempts)がありません。']), warnings};
+  if (typeof o.checksum !== 'string' || hash(JSON.stringify(o.data)) !== o.checksum) errors.push('チェックサムが一致しません。書き出し後に内容が変わっているか、破損しています。');
+  const st = o.data.state, at = o.data.attempts, bad = [], ids = new Set(); let dup = 0, unknown = 0;
+  at.forEach((a, i) => {
+    const p = [];
+    if (!isObj(a)) { bad.push('回答ログ ' + (i+1) + '件目: 形式が不正'); return; }
+    if (typeof a.id !== 'string' || !a.id) p.push('id');
+    if (typeof a.qid !== 'string' || !a.qid) p.push('問題ID');
+    if (typeof a.ok !== 'boolean') p.push('正誤');
+    if (a.sec !== undefined && a.sec !== null && (typeof a.sec !== 'number' || !isFinite(a.sec) || a.sec < 0)) p.push('回答時間');   // only in older records
+    if (typeof a.ts !== 'string' || isNaN(Date.parse(a.ts))) p.push('回答日時');
+    if (typeof a.date !== 'string' || !DATE_RE.test(a.date)) p.push('日付');
+    if (typeof a.topic !== 'string' || !/^\d\.\d+/.test(a.topic)) p.push('出題分野');
+    if (typeof a.kind !== 'string') p.push('種類');
+    if (p.length) bad.push('回答ログ ' + (i+1) + '件目: ' + p.join('、') + ' が不正');
+    else { if (ids.has(a.id)) dup++; ids.add(a.id); if (a.kind === 'bank' && B && !B.questions.some(q => q.id === a.qid)) unknown++; }
+  });
+  if (!isObj(st.done)) bad.push('読了記録の形式が不正');
+  if (!Array.isArray(st.mistakes)) bad.push('間違い問題の記録の形式が不正');
+  else st.mistakes.forEach((m, i) => { if (!isObj(m) || m.id === undefined || typeof m.topic !== 'string' || typeof m.next_review !== 'string' || !DATE_RE.test(m.next_review) || typeof m.graduated !== 'boolean') bad.push('間違い問題 ' + (i+1) + '件目の形式が不正'); });
+  if (st.log !== undefined && !Array.isArray(st.log)) bad.push('結果の履歴の形式が不正');
+  if (isObj(o.counts)) { if (o.counts.attempts !== at.length) bad.push('回答ログの件数が記載(' + o.counts.attempts + ')と一致しません(' + at.length + ')'); if (Array.isArray(st.mistakes) && o.counts.mistakes !== st.mistakes.length) bad.push('間違い問題の件数が記載と一致しません'); }
+  else bad.push('件数の記載がありません');
+  errors.push(...bad.slice(0, 6)); if (bad.length > 6) errors.push('ほか ' + (bad.length - 6) + ' 件の不整合');
+  if (dup) warnings.push('同じIDの回答ログが' + dup + '件重複しています。1件として取り込みます。');
+  if (unknown) warnings.push('現在の問題データにない問題への回答が' + unknown + '件あります。記録としては取り込みます。');
+  if (B && o.bank !== (B.version || 1)) warnings.push('書き出し時と問題データの版が異なります(書き出し時: ' + o.bank + '、現在: ' + (B.version || 1) + ')。');
+  const have = new Set(allAtt().map(a => a.id)), fresh = at.filter(a => isObj(a) && a.id && !have.has(a.id)).length, dates = at.map(a => a && a.date).filter(Boolean).sort();
+  return {ok:!errors.length, errors, warnings, obj:o, summary:{exported:o.exported, attempts:at.length, fresh, mistakes:Array.isArray(st.mistakes) ? st.mistakes.length : 0, done:isObj(st.done) ? Object.keys(st.done).length : 0, from:dates[0] || null, to:dates[dates.length-1] || null}};
+}
+function applyImport(o) {   // merge only: nothing already recorded is removed or overwritten by older data
+  mergeState(S, o.data.state);
+  const have = new Set(allAtt().map(a => a.id)), add = [];
+  for (const a of o.data.attempts) if (a && a.id && !have.has(a.id)) { have.add(a.id); add.push(clone(a)); }
+  let n = Object.keys(A).filter(k => k.startsWith('imp_' + DEV + '_')).length;
+  for (let i = 0; i < add.length; i += 400) { const id = 'imp_' + DEV + '_' + (n++); A[id] = add.slice(i, i + 400); dirty.add(id); }
+  attChanged(); storeAtt(); save(); clearTimeout(attTimer); attTimer = setTimeout(pushAtt, SAVE_MS);
+  return add.length;
+}
+V.backup = () => {
+  const n = allAtt().length, devs = new Set(allAtt().map(a => a.id.split('-')[0])).size;
+  let h = '<h1>データ</h1><div class="panel"><h2>同期の状態</h2><ul class="list">';
+  h += '<li><div>保存先</div><span>' + (sync.mode === 'cloud' ? 'アカウント(PCとスマホで共通)' : sync.mode === 'error' ? '接続できません。この端末に保存中' : sync.mode === 'local' ? 'この端末のブラウザのみ' : '確認中') + '</span></li>';
+  h += '<li><div>最後に同期した時刻</div><span class="mono">' + (sync.at ? new Date(sync.at).toLocaleString('ja-JP') : '—') + '</span></li>';
+  h += '<li><div>未送信の回答ログ</div><span class="mono">' + dirty.size + '日分</span></li>';
+  h += '<li><div>回答ログ</div><span class="mono">' + n + '件(' + devs + '台の端末)</span></li>';
+  h += '<li><div>間違い問題 / 読了した教材</div><span class="mono">' + S.mistakes.length + '件 / ' + Object.keys(S.done).length + '件</span></li></ul>';
+  if (devices.length) h += '<div class="tw"><table><tr><th>端末</th><th>種類</th><th>最後に記録を送った日時</th><th class="num">回答ログ</th></tr>' + devices.slice().sort((a, b) => String(a.last) < String(b.last) ? 1 : -1).map(d => '<tr><td class="mono">' + esc(d.device || '') + (d.device === DEV ? '(この端末)' : '') + '</td><td>' + esc(d.kind || '') + '</td><td class="mono">' + (d.last && !isNaN(Date.parse(d.last)) ? esc(new Date(d.last).toLocaleString('ja-JP')) : '—') + '</td><td class="num">' + (+d.attempts || 0) + '</td></tr>').join('') + '</table></div>';
+  h += '<div class="row"><button data-act="sync-test">同期を確認する</button></div>' + (syncTestNote ? '<div class="fb note">' + esc(syncTestNote) + '</div>' : '');
+  h += '<p class="small muted">同じアカウントで開いたPCとスマホは同じ記録を使います。回答ログは端末ごとに別々に保存して合算するため、両方で同時に解いても記録は消えません。問題データと学習記録は別々に管理しています。</p></div>';
+  h += '<div class="panel"><h2>バックアップを書き出す</h2><p class="small muted">学習記録(回答ログ、間違い問題、読了、メニュー)をJSONファイルにします。週に1回の書き出しをおすすめします。</p><div class="row"><button class="primary" data-act="export">JSONを書き出す</button></div>';
+  if (exportText) h += '<label class="small muted" for="exporttext">ファイル保存を使えない場合は、下の内容をコピーして保管してください。</label><textarea class="code" id="exporttext" readonly>' + esc(exportText) + '</textarea><div class="row"><button data-act="copy-export">コピーする</button></div>';
+  if (backupNote) h += '<div class="fb note">' + esc(backupNote) + '</div>';
+  h += '</div>';
+  h += '<div class="panel"><h2>バックアップから復元する</h2><p class="small muted">取り込みは追加のみです。今ある記録は消えず、同じ回答ログは重複しません。取り込む前に内容を検査します。</p><div class="row"><input type="file" id="importfile" accept=".json,application/json"></div><label class="small muted" for="importtext">またはJSONを貼り付ける</label><textarea class="code" id="importtext">' + esc(importDraft) + '</textarea><div class="row"><button data-act="import-check">内容を検査する</button>' + (importDraft || importCheck ? '<button data-act="import-clear">取り消す</button>' : '') + '</div>';
+  if (importCheck) {
+    const c = importCheck;
+    if (c.errors.length) h += '<div class="fb bad"><strong class="bad">取り込めません</strong><br>' + c.errors.map(esc).join('<br>') + '</div>';
+    if (c.warnings.length) h += '<div class="fb note">' + c.warnings.map(esc).join('<br>') + '</div>';
+    if (c.ok) { const s = c.summary; h += '<div class="fb good"><strong class="good">検査に合格しました</strong><br>書き出し日時 ' + esc(s.exported || '不明') + '。回答ログ ' + s.attempts + '件(うち新しく追加されるのは ' + s.fresh + '件)' + (s.from ? '、期間 ' + esc(s.from) + ' 〜 ' + esc(s.to) : '') + '。間違い問題 ' + s.mistakes + '件、読了 ' + s.done + '件。</div><div class="row"><button class="primary" data-act="import-apply">この内容を取り込む</button></div>'; }
+  }
+  h += '</div>';
+  return h;
+};
+
+/* ---------- IOS drill (Lab 01) ---------- */
+const ab = (tok, full, min) => tok.length >= min && full.startsWith(tok);
+const INVALID = "% Invalid input detected at '^' marker.";
+const LAB_TASKS = [
+  ['host', 'ホスト名を R1 にする', 'グローバルコンフィギュレーションモードで hostname を使う', 'hostname R1'],
+  ['ip', 'GigabitEthernet0/0 に、サブネット 192.168.10.64/27 の最初のホストアドレスを設定する', 'interface GigabitEthernet0/0 に入り、ip address <アドレス> <マスク>。マスクはドット付き10進数', 'ip address 192.168.10.65 255.255.255.224'],
+  ['up', 'インターフェースを有効にする', 'shutdown を取り消す', 'no shutdown'],
+  ['desc', 'インターフェースに説明文 LAN-A を付ける', 'description コマンド', 'description LAN-A'],
+  ['verify', '特権EXECへ戻り、インターフェースの状態とIPアドレスを一覧で確認する', 'end で戻り、show ip interface brief', 'end → show ip interface brief'],
+  ['saved', '設定を保存する', 'running-config を startup-config へコピーする', 'copy running-config startup-config']
+];
+let L = null;
+const labNew = () => ({mode:'user', host:'Router', ip:'', mask:'', up:false, desc:'', verified:false, saved:false, out:[['sys','R1のコンソールに接続しました。GigabitEthernet0/0 はスイッチSW1に接続されています。']], logged:false, reveal:false, errors:0, t0:Date.now()});
+const labPrompt = () => L.host + ({user:'>', priv:'#', config:'(config)#', 'if':'(config-if)#'}[L.mode]);
+const labDone = k => k === 'host' ? L.host === 'R1' : k === 'ip' ? (L.ip === '192.168.10.65' && L.mask === '255.255.255.224') : k === 'up' ? L.up : k === 'desc' ? L.desc === 'LAN-A' : k === 'verify' ? L.verified : (L.saved && L.host === 'R1' && L.ip === '192.168.10.65' && L.mask === '255.255.255.224' && L.up && L.desc === 'LAN-A');
+function labShow(t) {
+  if (ab(t[1] || '', 'ip', 2) && ab(t[2] || '', 'interface', 3) && ab(t[3] || '', 'brief', 2) && t.length === 4) {
+    if (L.mode === 'priv' && L.ip === '192.168.10.65' && L.up) L.verified = true;
+    const pad = (s, n) => (s + ' '.repeat(n)).slice(0, n);
+    return 'Interface              IP-Address      OK? Method Status                Protocol\n' +
+      'GigabitEthernet0/0     ' + pad(L.ip || 'unassigned', 16) + 'YES ' + pad(L.ip ? 'manual' : 'unset', 7) + pad(L.up ? 'up' : 'administratively down', 22) + (L.up ? 'up' : 'down') + '\n' +
+      'GigabitEthernet0/1     unassigned      YES unset  administratively down down';
+  }
+  if (ab(t[1] || '', 'running-config', 3) && t.length === 2) {
+    return 'hostname ' + L.host + '\n!\ninterface GigabitEthernet0/0\n' + (L.desc ? ' description ' + L.desc + '\n' : '') + (L.ip ? ' ip address ' + L.ip + ' ' + L.mask + '\n' : ' no ip address\n') + (L.up ? '' : ' shutdown\n') + '!\ninterface GigabitEthernet0/1\n no ip address\n shutdown\n!\nend';
+  }
+  return INVALID;
+}
+function labExec(line) {
+  const raw = line.trim(); if (!raw) return '';
+  let t = raw.toLowerCase().split(/\s+/); const orig = raw.split(/\s+/);
+  if (raw === '?') return 'このドリルで使うコマンド: enable, configure terminal, hostname, interface, ip address, no shutdown, description, end, exit, show ip interface brief, show running-config, copy running-config startup-config';
+  if (L.mode !== 'user' && L.mode !== 'priv' && t[0] === 'do') { t = t.slice(1); return ab(t[0] || '', 'show', 2) ? labShow(t) : INVALID; }
+  if (L.mode === 'user') {
+    if (ab(t[0], 'enable', 2) && t.length === 1) { L.mode = 'priv'; return ''; }
+    return INVALID;
+  }
+  if (L.mode === 'priv') {
+    if (ab(t[0], 'configure', 4) && (t.length === 1 || (t.length === 2 && ab(t[1], 'terminal', 1)))) { L.mode = 'config'; return 'Enter configuration commands, one per line.  End with CNTL/Z.'; }
+    if (ab(t[0], 'show', 2)) return labShow(t);
+    if ((ab(t[0], 'copy', 3) && t.length === 3 && ab(t[1], 'running-config', 3) && ab(t[2], 'startup-config', 5)) || (ab(t[0], 'write', 2) && (t.length === 1 || (t.length === 2 && ab(t[1], 'memory', 3))))) { L.saved = true; return 'Building configuration...\n[OK]'; }
+    if (ab(t[0], 'disable', 4) || t[0] === 'exit') { L.mode = 'user'; return ''; }
+    return INVALID;
+  }
+  if (t[0] === 'end' && t.length === 1) { L.mode = 'priv'; return ''; }
+  if (ab(t[0], 'exit', 2) && t.length === 1) { L.mode = L.mode === 'if' ? 'config' : 'priv'; return ''; }
+  if (ab(t[0], 'hostname', 3) && t.length === 2) { L.host = orig[1]; L.saved = false; return ''; }
+  if (ab(t[0], 'interface', 3) && t.length >= 2) {
+    const name = t.slice(1).join('');
+    const m = /^(g[a-z]*)0\/([01])$/.exec(name);
+    if (m && 'gigabitethernet'.startsWith(m[1])) { if (m[2] === '1') return 'このドリルでは GigabitEthernet0/0 だけを設定します。'; L.mode = 'if'; return ''; }
+    return INVALID;
+  }
+  if (L.mode === 'if') {
+    if (t[0] === 'ip' && ab(t[1] || '', 'address', 3)) {
+      if (t.length !== 4) return t.length === 3 ? '% Incomplete command.' : INVALID;
+      const a = ip2n(t[2]), mk = ip2n(t[3]);
+      if (a === null || mk === null) return INVALID;
+      const inv = 4294967295 - mk, len = 32 - Math.round(Math.log2(inv + 1));
+      if (mk === 0 || Math.pow(2, 32 - len) !== inv + 1) return 'Bad mask 0x' + mk.toString(16).toUpperCase() + ' for address ' + t[2];
+      const s = subnetOf(a, len);
+      if (len < 31 && (a === s.net || a === s.bc)) return 'Bad mask /' + len + ' for address ' + t[2];
+      L.ip = t[2]; L.mask = t[3]; L.saved = false; L.verified = false; return '';
+    }
+    if (t[0] === 'no' && ab(t[1] || '', 'shutdown', 2) && t.length === 2) { const was = L.up; L.up = true; L.saved = false; return was ? '' : '%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to up\n%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0, changed state to up'; }
+    if (ab(t[0], 'shutdown', 2) && t.length === 1) { L.up = false; L.verified = false; L.saved = false; return '%LINK-5-CHANGED: Interface GigabitEthernet0/0, changed state to administratively down'; }
+    if (ab(t[0], 'description', 3) && t.length >= 2) { L.desc = raw.replace(/^\S+\s+/, ''); L.saved = false; return ''; }
+  }
+  return INVALID;
+}
+function labRun(line) {
+  L.out.push(['in', labPrompt() + ' ' + line]);
+  const o = labExec(line); if (o) L.out.push(['', o]);
+  if (o === INVALID || o === '% Incomplete command.' || o.startsWith('Bad mask')) L.errors++;
+  if (!L.logged && LAB_TASKS.every(x => labDone(x[0]))) {
+    L.logged = true; L.out.push(['sys', 'すべての要件を満たしました。']);
+    S.done['lab-01'] = true; S.doneMt['lab-01'] = Date.now();
+    S.log.push({date:today(), ts:new Date().toISOString(), mode:'Lab 01 IOSの基本操作', score:6, total:6});
+    record({kind:'lab', qid:'lab-01', topic:'1.6', sub:'1.6', text:'Lab 01'}, true, 'エラー' + L.errors + '回' + (L.reveal ? '、模範解答を表示' : ''), '', 'lab');
+  }
+}
+V.lab = () => {
+  if (!L) L = labNew();
+  const next = LAB_TASKS.find(x => !labDone(x[0]));
+  let h = '<h1>コマンド演習: IOSの基本操作</h1><p class="muted small">関連トピック 1.6。実機ではなく、入力したコマンドの正誤を判定する練習用の画面です。<code>conf t</code> や <code>int g0/0</code> などの省略形も使えます。</p>';
+  h += '<div class="panel"><h2>要件</h2><ul class="tasks">' + LAB_TASKS.map(x => '<li class="' + (labDone(x[0]) ? 'done' : '') + '"><i>' + (labDone(x[0]) ? '✓' : '·') + '</i><span>' + esc(x[1]) + '</span></li>').join('') + '</ul></div>';
+  h += '<div class="term" id="term">' + L.out.map(o => '<span class="' + o[0] + '">' + esc(o[1]) + '</span>').join('\n') + '</div>';
+  h += '<form class="cmdline" id="labform"><label for="labcmd">' + esc(labPrompt()) + '</label><input type="text" id="labcmd" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="primary">実行</button></form>';
+  h += '<div class="row"><button data-act="lab-hint"' + (next ? '' : ' disabled') + '>ヒント</button><button data-act="lab-reveal">模範解答を' + (L.reveal ? '隠す' : '見る') + '</button><button data-act="lab-reset">最初からやり直す</button></div>';
+  if (L.hint && next) h += '<div class="fb note">' + esc(next[2]) + '</div>';
+  if (L.reveal) h += '<div class="doc"><pre>Router&gt; enable\nRouter# configure terminal\nRouter(config)# hostname R1\nR1(config)# interface GigabitEthernet0/0\nR1(config-if)# ip address 192.168.10.65 255.255.255.224\nR1(config-if)# no shutdown\nR1(config-if)# description LAN-A\nR1(config-if)# end\nR1# show ip interface brief\nR1# copy running-config startup-config</pre></div>';
+  return h;
+};
+
+/* ---------- AI tutor ---------- */
+let sample = null, sampleState = 'wait', turns = [], tutorBusy = false, tutorCtl = null, tutorNote = '', tutorDraft = '';
+const RULES = () => 'あなたはCCNA 200-301 v1.1 の合格に特化した講師です。' + PLAN_LEARNER + '日本語で簡潔に答え、用語は初出時に英語を併記してください。範囲は公式のv1.1試験トピックに限り、範囲外の内容は「範囲外」と明示してください。コマンド構文や数値に確信がない場合は推測せず「未確認」と書いてください。v2.0の内容(OSPFv3の設定、VRRP、Storm control、RA guardなど)は混ぜないでください。最後に理解を確かめる短い問いを1つ添えてください。';
+const aiHtml = text => { const r = new marked.Renderer(); r.html = h => esc(h); return marked.parse(text || '', {renderer:r}).replace(/<table>/g, '<div class="tw"><table>').replace(/<\/table>/g, '</table></div>'); };
+V.tutor = () => {
+  let h = '<h1>AI講師</h1>';
+  if (sampleState === 'none') return h + '<div class="panel"><p>この表示ではAI講師を使えません。claude.aiにサインインした状態でこのページを開いてください。教材、クイズ、演習はそのまま使えます。</p></div>';
+  h += '<p class="small muted">回答はAIがその場で作るため、教材と違って事前の確認を経ていません。数値やコマンドが教材と食い違う場合は教材を優先してください。質問はあなたのClaudeの利用枠を使います。</p><div class="chat" id="chat">';
+  turns.forEach(t => { h += t.role === 'user' ? '<div class="msg me">' + esc(t.content) + '</div>' : '<div class="msg ai">' + aiHtml(t.content) + '</div>'; });
+  if (tutorBusy) h += '<div class="msg ai" id="live">考えています…</div>';
+  h += '</div>';
+  if (tutorNote) h += '<p class="small" style="color:var(--bad)">' + esc(tutorNote) + '</p>';
+  h += '<form id="tutorform" class="panel"><label for="tutorq" class="small muted">質問</label><textarea id="tutorq" placeholder="例: /27のブロックサイズがなぜ32になるのか説明して">' + esc(tutorDraft) + '</textarea><div class="row"><button class="primary"' + (tutorBusy || sampleState !== 'ok' ? ' disabled' : '') + '>質問する</button>' + (tutorBusy ? '<button type="button" data-act="tutor-stop">止める</button>' : '') + (turns.length && !tutorBusy ? '<button type="button" data-act="tutor-clear">会話を消す</button>' : '') + '</div></form>';
+  return h;
+};
+async function tutorSend(text) {
+  if (!sample || tutorBusy || !text.trim()) return;
+  turns.push({role:'user', content:text.trim()}); tutorDraft = ''; tutorNote = ''; tutorBusy = true; tutorCtl = new AbortController(); render();
+  try {
+    const res = await sample([{role:'user', content:RULES()}].concat(turns.slice(-12)), {cache:false, signal:tutorCtl.signal, onText: u => { const el = $('#live'); if (el) el.innerHTML = aiHtml(u.text); }});
+    turns.push({role:'assistant', content:res.text});
+    if (res.truncated) tutorNote = '回答が途中で切れました。質問を分けてください。';
+  } catch (e) {
+    if (e && e.text) turns.push({role:'assistant', content:e.text});
+    const c = e && e.code;
+    if (c === 'not_granted' || c === 'sampling_disabled' || c === 'not_declared' || c === 'capability_disabled' || c === 'capability_removed') sampleState = 'none';
+    else if (c === 'rate_limited') tutorNote = '利用上限に達しました。時間をおいて質問してください。';
+    else if (c === 'session_expired') tutorNote = 'サインインし直してください。';
+    else if (c === 'refused') tutorNote = 'この質問には回答できませんでした。聞き方を変えてください。';
+    else if (c !== 'cancelled') tutorNote = '回答を取得できませんでした。もう一度質問してください。';
+  }
+  tutorBusy = false; if (route() === 'tutor') render();
+}
+
+/* ---------- router and events ---------- */
+const TABS = [['today','今日'],['materials','教材'],['quiz','クイズ'],['review','復習'],['lab','演習'],['weak','分析'],['tutor','AI講師'],['backup','データ']];
+const route = () => { const r = location.hash.slice(1); return V[r] ? r : 'today'; };
+function renderNav() {
+  const r = route(), due = dueList().length;
+  $('#nav').innerHTML = TABS.map(t => '<a href="#' + t[0] + '"' + (t[0] === r ? ' aria-current="page"' : '') + '>' + t[1] + (t[0] === 'review' && due ? '<span class="n">' + due + '</span>' : '') + '</a>').join('');
+}
+function render() {
+  if (!B) return;
+  renderNav();
+  $('#main').innerHTML = V[route()]();
+  const term = $('#term'); if (term) term.scrollTop = term.scrollHeight;
+}
+const ACT = {
+  start: d => { if (!startQuiz(d.mode, d.arg)) render(); },
+  submit: () => submitAnswer(),
+  next: () => nextQuestion(),
+  'quiz-close': () => { Q = null; render(); },
+  regen: () => { ensureMenu(true); render(); },
+  'ai-analyze': () => { aiAnalyze(); },
+  'sync-test': async () => {
+    if (!devCol) { syncTestNote = 'この表示はアカウントの保存先に接続していません。claude.aiにサインインした状態で開き直してください。'; render(); return; }
+    syncTestNote = '確認中…'; render();
+    try {
+      const nonce = Math.random().toString(36).slice(2);
+      await devCol.doc(DEV).set(deviceBody(nonce));
+      const back = await devCol.doc(DEV).get(), all = await devCol.get(), att = await attCol.get();
+      devices = all.docs.map(d => d.data() || {});
+      const logged = att.docs.reduce((x, d) => x + (((d.data() || {}).a || []).length), 0);
+      syncTestNote = back.exists && (back.data() || {}).nonce === nonce ? '書き込みと読み出しに成功しました。保存先には端末が' + all.size + '台、回答ログが' + logged + '件あります。もう1台でも同じボタンを押し、台数が2台になれば両方が同じ保存先を使っています。' : '書き込んだ内容を読み出せませんでした。時間をおいてもう一度試してください。';
+      setSync('cloud');
+    } catch (e) { syncTestNote = '保存先に接続できませんでした(' + ((e && e.code) || '原因不明') + ')。'; setSync('error'); }
+    if (route() === 'backup') render();
+  },
+  cause: d => { const m = S.mistakes.find(x => String(x.id) === d.id); if (m) { m.cause = m.cause === d.c ? '' : d.c; m.mt = Date.now(); save(); render(); } },
+  'ask-tutor': () => { const it = Q.items[Q.i], r = Q.res[Q.i]; tutorDraft = it.kind === 'bank' ? '次の問題を間違えました。なぜ正答が ' + r.correct + ' で、私の回答 ' + r.user + ' が誤りなのかを説明してください。\n\n問題: ' + it.q.q + '\n' + it.q.choices.map((c, i) => LETTERS[i] + '. ' + c).join('\n') : 'サブネット計算の問題「' + it.text + '」の解き方を、手順を追って説明してください。正答は ' + r.correct + '、私の回答は ' + r.user + ' でした。'; location.hash = 'tutor'; },
+  open: d => { openMat = d.id; if (route() === 'materials') render(); else location.hash = 'materials'; window.scrollTo(0, 0); },
+  'close-mat': () => { openMat = null; render(); },
+  'toggle-done': d => { if (S.done[d.id]) delete S.done[d.id]; else S.done[d.id] = true; S.doneMt[d.id] = Date.now(); save(); render(); },
+  booked: () => { S.booked = true; save(); render(); },
+  'lab-hint': () => { L.hint = true; render(); },
+  'lab-reveal': () => { L.reveal = !L.reveal; render(); },
+  'lab-reset': () => { L = labNew(); render(); },
+  'tutor-stop': () => { if (tutorCtl) tutorCtl.abort(); },
+  'tutor-clear': () => { turns = []; tutorNote = ''; render(); },
+  export: async () => {
+    const text = JSON.stringify(buildExport()), name = 'ccna-ultimate-backup-' + today() + '.json';
+    exportText = text; backupNote = '';
+    if (downloads) { try { await downloads.save({filename:name, data:text}); backupNote = 'ファイルを書き出しました: ' + name; exportText = ''; } catch (e) { backupNote = e && e.code === 'declined' ? '保存を取り消しました。下の内容をコピーして保管することもできます。' : 'ファイル保存を使えませんでした。下の内容をコピーして保管してください。'; } }
+    else backupNote = 'この表示ではファイル保存を使えません。下の内容をコピーして保管してください。';
+    render();
+  },
+  'copy-export': async () => { try { await navigator.clipboard.writeText(exportText); backupNote = 'コピーしました。メモ帳などに貼り付けて、.json の名前で保存してください。'; render(); } catch (e) { const el = $('#exporttext'); if (el && el.select) el.select(); } },
+  'import-check': () => { const el = $('#importtext'); importDraft = el ? el.value : importDraft; importCheck = importDraft.trim() ? validateImport(importDraft) : {ok:false, errors:['ファイルを選ぶか、JSONを貼り付けてください。'], warnings:[]}; render(); },
+  'import-clear': () => { importDraft = ''; importCheck = null; render(); },
+  'import-apply': () => { if (!importCheck || !importCheck.ok) return; const n = applyImport(importCheck.obj); backupNote = '取り込みました。回答ログを' + n + '件追加しました。'; importDraft = ''; importCheck = null; ensureMenu(); render(); }
+};
+if (typeof document !== 'undefined') {
+  document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && !b.disabled && ACT[b.dataset.act]) ACT[b.dataset.act](b.dataset); });
+  document.addEventListener('submit', e => {
+    e.preventDefault();
+    if (e.target.id === 'labform') { const v = $('#labcmd').value; L.hint = false; labRun(v); render(); const i = $('#labcmd'); if (i) i.focus(); }
+    if (e.target.id === 'tutorform') tutorSend($('#tutorq').value);
+  });
+  document.addEventListener('input', e => { if (e.target.id === 'tutorq') tutorDraft = e.target.value; if (e.target.id === 'importtext') { importDraft = e.target.value; importCheck = null; } });
+  document.addEventListener('change', e => {
+    if (e.target.id !== 'importfile' || !e.target.files || !e.target.files[0]) return;
+    const fr = new FileReader();
+    fr.onload = () => { importDraft = String(fr.result || ''); importCheck = validateImport(importDraft); if (route() === 'backup') render(); };
+    fr.onerror = () => { importCheck = {ok:false, errors:['ファイルを読み取れませんでした。'], warnings:[]}; if (route() === 'backup') render(); };
+    fr.readAsText(e.target.files[0]);
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id && e.target.id.startsWith('sn-') && Q && Q.phase === 'ask') { e.preventDefault(); submitAnswer(); } });
+  window.addEventListener('hashchange', render);
+  if (typeof setInterval !== 'undefined') setInterval(() => {
+    if (!Q || Q.phase !== 'ask') return;
+    const it = Q.items[Q.i]; if (!it || !it.limit) return;
+    const left = it.limit - (Date.now() - Q.tq)/1000, el = $('#qtimer');
+    if (el) el.textContent = String(Math.max(0, Math.ceil(left)));
+    if (left <= 0) submitAnswer(true);
+  }, 250);
+}
+if (typeof window !== 'undefined' && window.claude && window.claude.use) {
+  window.claude.use('sample').then(s => { sample = s; sampleState = s ? 'ok' : 'none'; if (route() === 'tutor') render(); });
+  window.claude.use('downloads').then(d => { downloads = d; });
+} else sampleState = 'none';
+const booted = fetch('bank.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => { B = j; return loadPlan(); }).then(() => { render(); return initSync().catch(() => { setSync('error'); if (!sync.ready) syncReady(); }); }).catch(() => { $('#main').innerHTML = '<div class="panel"><p>学習データを読み込めませんでした。ページを開き直してください。</p></div>'; });
+</script>
